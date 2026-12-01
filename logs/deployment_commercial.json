@@ -11,5 +11,15 @@
   "payments_activated": false,
   "currency": "VES",
   "private_service_verified": "SQLite local: 7 tests; PostgreSQL/OIDC pending external configuration",
-  "publication_state": "prepared; remote verification recorded after push"
+  "publication_state": "verified_public",
+  "verified_commit": "3f32d86",
+  "verified_at": "2026-12-01T15:52:40.334656+00:00",
+  "browser_verified": [
+    "Empresa y planes visible",
+    "Demo pública sin login declarada",
+    "Roles y proyectos demo visibles",
+    "Planes Piloto/Equipo/Empresa en VES visibles",
+    "Acceso privado deshabilitado sin configuración"
+  ],
+  "git_tag": "v0.1-parte1"
 }
