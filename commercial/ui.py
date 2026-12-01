@@ -167,7 +167,7 @@ def private_workspace(person):
         return
     project = st.selectbox('Proyecto privado', projects, format_func=lambda p: p['title'])
     if 'create' in PERMISSIONS[role]:
-        options = {k: st.session_state[k] for k in ('network_analysis', 'enterprise_audit') if k in st.session_state}
+        options = {k: st.session_state[k] for k in ('network_analysis', 'network_executive', 'enterprise_audit') if k in st.session_state}
         if options:
             source = st.selectbox('Resultado de esta sesión para conservar', list(options))
             if st.button('Guardar nueva versión de evidencia'):

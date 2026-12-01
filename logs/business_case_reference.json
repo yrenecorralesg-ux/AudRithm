@@ -1,0 +1,339 @@
+{
+  "budget": {
+    "initial_cost": 118.0,
+    "optimized_cost": 92.0,
+    "reduction": 26.0,
+    "reduction_pct": 22.033898305084747,
+    "components": 1,
+    "baseline": {
+      "edges": [
+        [
+          0,
+          2,
+          12.0
+        ],
+        [
+          0,
+          1,
+          6.0
+        ],
+        [
+          0,
+          5,
+          9.0
+        ],
+        [
+          0,
+          8,
+          14.0
+        ],
+        [
+          0,
+          7,
+          10.0
+        ],
+        [
+          2,
+          3,
+          10.0
+        ],
+        [
+          2,
+          4,
+          15.0
+        ],
+        [
+          5,
+          6,
+          5.0
+        ],
+        [
+          8,
+          9,
+          13.0
+        ],
+        [
+          8,
+          10,
+          16.0
+        ],
+        [
+          9,
+          11,
+          8.0
+        ]
+      ],
+      "cost": 118.0
+    },
+    "baseline_method": "Cobertura BFS por orden de registro; sin optimización de costos",
+    "interpretation": "Reducción estimada del presupuesto de conexiones; no ahorro realizado. Misma cobertura, no equivalencia eléctrica operativa."
+  },
+  "algorithms": {
+    "Prim": {
+      "edges": [
+        [
+          0,
+          1,
+          6.0
+        ],
+        [
+          1,
+          5,
+          7.0
+        ],
+        [
+          5,
+          6,
+          5.0
+        ],
+        [
+          1,
+          7,
+          8.0
+        ],
+        [
+          5,
+          2,
+          10.0
+        ],
+        [
+          2,
+          3,
+          10.0
+        ],
+        [
+          3,
+          4,
+          9.0
+        ],
+        [
+          6,
+          8,
+          11.0
+        ],
+        [
+          8,
+          9,
+          13.0
+        ],
+        [
+          9,
+          10,
+          6.0
+        ],
+        [
+          10,
+          11,
+          7.0
+        ]
+      ],
+      "cost": 92.0
+    },
+    "Kruskal": {
+      "edges": [
+        [
+          5,
+          6,
+          5.0
+        ],
+        [
+          0,
+          1,
+          6.0
+        ],
+        [
+          9,
+          10,
+          6.0
+        ],
+        [
+          1,
+          5,
+          7.0
+        ],
+        [
+          10,
+          11,
+          7.0
+        ],
+        [
+          1,
+          7,
+          8.0
+        ],
+        [
+          3,
+          4,
+          9.0
+        ],
+        [
+          2,
+          3,
+          10.0
+        ],
+        [
+          2,
+          5,
+          10.0
+        ],
+        [
+          6,
+          8,
+          11.0
+        ],
+        [
+          8,
+          9,
+          13.0
+        ]
+      ],
+      "cost": 92.0
+    }
+  },
+  "timing": {
+    "median_ns": {
+      "Prim": 17050.0,
+      "Kruskal": 14250.0
+    },
+    "faster_observed": "Kruskal",
+    "time_reduction_pct": 16.422287390029325,
+    "speedup": 1.1964912280701754,
+    "iqr_ns": {
+      "Prim": [
+        16840.0,
+        17560.0
+      ],
+      "Kruskal": [
+        14180.0,
+        14425.0
+      ]
+    },
+    "iqr_overlap": false
+  },
+  "measurements": [
+    {
+      "algorithm": "Prim",
+      "repetition": 1,
+      "order": 1,
+      "batch": 10,
+      "elapsed_ns_batch": 193100,
+      "elapsed_ns_per_call": 19310.0
+    },
+    {
+      "algorithm": "Kruskal",
+      "repetition": 1,
+      "order": 2,
+      "batch": 10,
+      "elapsed_ns_batch": 155000,
+      "elapsed_ns_per_call": 15500.0
+    },
+    {
+      "algorithm": "Kruskal",
+      "repetition": 2,
+      "order": 1,
+      "batch": 10,
+      "elapsed_ns_batch": 142200,
+      "elapsed_ns_per_call": 14220.0
+    },
+    {
+      "algorithm": "Prim",
+      "repetition": 2,
+      "order": 2,
+      "batch": 10,
+      "elapsed_ns_batch": 172100,
+      "elapsed_ns_per_call": 17210.0
+    },
+    {
+      "algorithm": "Prim",
+      "repetition": 3,
+      "order": 1,
+      "batch": 10,
+      "elapsed_ns_batch": 179100,
+      "elapsed_ns_per_call": 17910.0
+    },
+    {
+      "algorithm": "Kruskal",
+      "repetition": 3,
+      "order": 2,
+      "batch": 10,
+      "elapsed_ns_batch": 145100,
+      "elapsed_ns_per_call": 14510.0
+    },
+    {
+      "algorithm": "Kruskal",
+      "repetition": 4,
+      "order": 1,
+      "batch": 10,
+      "elapsed_ns_batch": 141400,
+      "elapsed_ns_per_call": 14140.0
+    },
+    {
+      "algorithm": "Prim",
+      "repetition": 4,
+      "order": 2,
+      "batch": 10,
+      "elapsed_ns_batch": 170200,
+      "elapsed_ns_per_call": 17020.0
+    },
+    {
+      "algorithm": "Prim",
+      "repetition": 5,
+      "order": 1,
+      "batch": 10,
+      "elapsed_ns_batch": 165600,
+      "elapsed_ns_per_call": 16560.0
+    },
+    {
+      "algorithm": "Kruskal",
+      "repetition": 5,
+      "order": 2,
+      "batch": 10,
+      "elapsed_ns_batch": 143400,
+      "elapsed_ns_per_call": 14340.0
+    },
+    {
+      "algorithm": "Kruskal",
+      "repetition": 6,
+      "order": 1,
+      "batch": 10,
+      "elapsed_ns_batch": 140800,
+      "elapsed_ns_per_call": 14080.0
+    },
+    {
+      "algorithm": "Prim",
+      "repetition": 6,
+      "order": 2,
+      "batch": 10,
+      "elapsed_ns_batch": 170500,
+      "elapsed_ns_per_call": 17050.0
+    },
+    {
+      "algorithm": "Prim",
+      "repetition": 7,
+      "order": 1,
+      "batch": 10,
+      "elapsed_ns_batch": 166600,
+      "elapsed_ns_per_call": 16660.0
+    },
+    {
+      "algorithm": "Kruskal",
+      "repetition": 7,
+      "order": 2,
+      "batch": 10,
+      "elapsed_ns_batch": 142500,
+      "elapsed_ns_per_call": 14250.0
+    }
+  ],
+  "environment": {
+    "date": "2026-12-01T16:01:04.595159+00:00",
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "clock": "perf_counter_ns",
+    "clock_resolution_s": 1e-07,
+    "repetitions": 7,
+    "batch": 10,
+    "warmup": "una ejecución por motor antes de medir",
+    "input_sha256": "bad2796206752088480e49450417af5216913a3f3424ae8ae85eb53e0f570bf0",
+    "scope": "Mismo grafo; orden alternado; validación y preparación fuera del tiempo. Medición empírica de este entorno, no prueba de superioridad universal."
+  }
+}

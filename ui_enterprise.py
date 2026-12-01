@@ -68,7 +68,7 @@ def network_page():
     st.write('Entrada: ubicaciones, conexiones candidatas y costos. Salida: bosque de costo mínimo por componente; no calcula rutas más cortas.')
     source=st.radio('Fuente',['Demostración Ciudad Guayana','Editar conexiones','Cargar CSV'],horizontal=True)
     default=pd.read_csv(ROOT/'data/red_municipal.csv')
-    st.caption('Ciudad Guayana: datos de la Bitácora 2 preservados; escenario académico ilustrativo, costos no verificados como cotizaciones reales. Unidad: miles de USD en esta demostración.')
+    st.caption('Escenario de planificación Ciudad Guayana · costos estimados de conexiones, expresados en miles de USD. Requieren cotización y validación técnica antes de ejecutar una obra. La oferta del software en VES es independiente de este presupuesto.')
     n=None
     if source=='Editar conexiones':
         default=st.data_editor(default,num_rows='dynamic',key='graph_editor',width='stretch')
@@ -85,6 +85,9 @@ def network_page():
     st.dataframe(default,hide_index=True,width='stretch')
     selected=st.selectbox('Motor',['Ambos','Prim','Kruskal'])
     if st.button('Comparar alternativas',type='primary'):
+        from algorithms.business_case import executive_analysis
+        with st.spinner('Validando propuestas y midiendo ambos motores con repeticiones…'):
+            st.session_state.network_executive=executive_analysis(g)
         results={}
         for name,fn in [('Prim',prim_forest),('Kruskal',kruskal)]:
             if selected not in ('Ambos',name):continue
@@ -95,6 +98,8 @@ def network_page():
     results=st.session_state.get('network_analysis')
     if results:
         if st.session_state.get('network_input')!=serialize_graph(g):st.warning('La entrada cambió. Reejecute para actualizar los resultados.');return
+        if 'network_executive' in st.session_state:
+            executive_result(st.session_state.network_executive,names)
         h=original(g);pos=nx.spring_layout(h,seed=20261201)
         for name,data in results.items():
             st.subheader(name)
@@ -111,10 +116,39 @@ def network_page():
                 ax.set_title(title);ax.axis('off')
             st.pyplot(fig);plt.close(fig)
             st.json(dict(integrity=data['integrity'],optimality=data['optimality']))
-            total=sum(w for w,_,_ in g.aristas())
-            st.write(f"Diferencia respecto de construir todas las conexiones candidatas: {total-r['cost']:g}. Esta base de comparación no representa un ahorro realizado ni una solución operativa equivalente.")
         st.download_button('Descargar comparación',json.dumps(results,ensure_ascii=False,indent=2),'network_analysis.json','application/json')
     st.warning('Un bosque no conecta componentes sin aristas entre ellos. Minimizar costo no garantiza redundancia, capacidad eléctrica, permisos, continuidad ni tolerancia a fallos. Se requiere evaluación profesional.')
+
+
+def executive_result(report,names):
+    st.subheader('Resultado ejecutivo · evaluación de alternativas')
+    budget=report['budget']; timing=report['timing']
+    st.write('Objetivo: mantener la cobertura de las instalaciones y reducir el presupuesto de conexiones, con resultados verificados.')
+    cols=st.columns(4)
+    cols[0].metric('Presupuesto inicial (miles USD)',f"{budget['initial_cost']:,.2f}")
+    cols[1].metric('Presupuesto optimizado (miles USD)',f"{budget['optimized_cost']:,.2f}")
+    cols[2].metric('Reducción estimada (miles USD)',f"{budget['reduction']:,.2f}")
+    cols[3].metric('Reducción del presupuesto',f"{budget['reduction_pct']:.2f} %" if budget['reduction_pct'] is not None else 'No aplica: base cero')
+    st.caption('Propuesta inicial: cobertura por orden de registro (BFS), sin seleccionar por costo. Ambas propuestas cubren los mismos componentes. No se compara contra construir todas las conexiones.')
+    st.bar_chart(pd.DataFrame({'Alternativa':['Inicial','Optimizada'],'Costo estimado (miles USD)':[budget['initial_cost'],budget['optimized_cost']]}).set_index('Alternativa'))
+    if budget['reduction']>0:
+        st.success(f"Se identifica una reducción potencial de {budget['reduction']:g} miles de USD en el presupuesto de conexiones. Prim y Kruskal coinciden en el costo mínimo de {budget['optimized_cost']:g} miles de USD.")
+    else:
+        st.info('La propuesta inicial ya tiene costo mínimo; no se identifica reducción adicional en esta entrada.')
+    st.subheader('Eficiencia computacional · misma entrada y mismo costo óptimo')
+    st.dataframe(pd.DataFrame([{'Algoritmo':name,'Mediana por llamada (µs)':value/1000,'Q1 (µs)':timing['iqr_ns'][name][0]/1000,'Q3 (µs)':timing['iqr_ns'][name][1]/1000} for name,value in timing['median_ns'].items()]),hide_index=True,width='stretch')
+    if timing['faster_observed']:
+        st.write(f"En esta medición, {timing['faster_observed']} presentó la menor mediana: {timing['time_reduction_pct']:.1f} % menos tiempo que el otro motor ({timing['speedup']:.2f}× de relación de tiempos). Ambos conservan el mismo costo óptimo.")
+    else:st.write('Las medianas medidas son iguales; no hay diferencia de tiempo observable.')
+    if timing['iqr_overlap']:st.caption('Los intervalos intercuartílicos se superponen; la diferencia observada no permite afirmar una ventaja concluyente.')
+    st.caption('Siete repeticiones de diez llamadas por motor; orden alternado y calentamiento previo. Preparación y validadores fuera del cronometraje. En grafos pequeños los tiempos son sensibles al ruido del entorno. No se infiere ahorro de dinero de la diferencia en microsegundos.')
+    if budget['components']>1:st.warning(f"La entrada contiene {budget['components']} componentes: el resultado optimiza cada componente, pero no conecta la red completa.")
+    with st.expander('Conexiones y evidencia del presupuesto inicial'):
+        st.dataframe(pd.DataFrame([{'Origen':names[u],'Destino':names[v],'Costo estimado (miles USD)':w} for u,v,w in budget['baseline']['edges']]),hide_index=True)
+        st.json(report['environment'])
+    st.info('Conclusión: la reducción de presupuesto corresponde al modelo de costos y conexiones ingresado; los tiempos son evidencia empírica de esta ejecución. El criterio de optimalidad se respalda en los validadores y su justificación matemática. La aprobación de ingeniería queda pendiente.')
+    st.download_button('Descargar resultado ejecutivo',json.dumps(report,ensure_ascii=False,indent=2),'resultado_ejecutivo.json','application/json')
+    st.download_button('Descargar mediciones de esta comparación',pd.DataFrame(report['measurements']).to_csv(index=False),'comparacion_tiempos.csv','text/csv')
 
 
 def audit_page():

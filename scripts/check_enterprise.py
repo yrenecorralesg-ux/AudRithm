@@ -29,6 +29,9 @@ for view in views:
         next(b for b in app.button if b.label=='Comparar alternativas').click().run()
         assert not app.exception,app.exception
         assert 'network_analysis' in app.session_state
+        assert app.session_state['network_executive']['budget']['initial_cost']==118
+        assert app.session_state['network_executive']['budget']['optimized_cost']==92
+        assert len(app.session_state['network_executive']['measurements'])==14
     elif view=='Auditoría algorítmica':
         next(b for b in app.button if b.label=='Ejecutar auditoría').click().run()
         assert not app.exception,app.exception
