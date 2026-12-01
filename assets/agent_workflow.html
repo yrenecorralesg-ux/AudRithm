@@ -1,0 +1,104 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:transparent;color:#e0e8e5}
+.workflow{border:1px solid #35433e;border-radius:18px;background:#1c211f;overflow:hidden}.top{padding:20px 24px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.brand{color:#6aefba;letter-spacing:1.8px;font-size:11px;font-weight:750}.top h2{margin:5px 0 0;font-size:19px;font-weight:650;color:#eef5f0;letter-spacing:-.4px}.live{margin-left:auto;border:1px solid #3d5147;border-radius:20px;padding:6px 10px;font-size:10px;color:#a2bfaf}.live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#57e5a1;margin-right:6px}
+.canvas{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#50685c #1d2621;background-color:#202522;background-image:radial-gradient(#56635b55 .8px,transparent .8px);background-size:18px 18px;border-block:1px solid #303c35}
+svg{display:block;width:100%;min-width:1000px;height:auto;user-select:none}.canvas.fit svg{min-width:0}
+.wire{fill:none;stroke:#6b756f;stroke-width:2.5;opacity:.48}.wire.done{stroke:#3f8564;opacity:.8}.wire.active{stroke:#64f5ae;stroke-width:3.5;opacity:1;filter:drop-shadow(0 0 5px #40e7a080);stroke-dasharray:9 7;animation:travel 1s linear infinite}
+@keyframes travel{to{stroke-dashoffset:-32}}
+.node{cursor:pointer;outline:none}.node .box{fill:#292f2b;stroke:#8d9690;stroke-width:1.8;transition:fill .3s,stroke .3s,filter .3s}.node .port{fill:#a1aaa3;transition:fill .3s}.node .symbol{fill:none;stroke:var(--accent,#60dfb5);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.node .label{fill:#d7e1da;font-size:13px;font-weight:600;text-anchor:middle}.node .small{fill:#85998c;font-size:10px;text-anchor:middle}.node.done .box{stroke:#44795c;fill:#24382b}.node.done .port{fill:#69b889}.node.active .box{fill:#183a2a;stroke:#65ffb0;filter:drop-shadow(0 0 9px #37f19a65)}.node.active .port{fill:#7bffb9}.node.active .label{fill:#91ffca}.node:focus .box{stroke:#b0ffd9;stroke-width:3}.badge{fill:#151d18;stroke:#395f49}.badge-text{fill:#81bd97;font-size:9px;text-anchor:middle}.branch-label{fill:#80998a;font-size:10px;letter-spacing:.4px}
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 22px;border-bottom:1px solid #303c35}.btn{border:1px solid #495a4e;background:#29372e;color:#d5e8da;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer}.btn.primary{background:#117a50;border-color:#279e6c;color:#fff}.btn:hover{border-color:#78cba0}.btn:focus-visible{outline:2px solid #68efac;outline-offset:3px}.position{margin-left:auto;color:#92b49f;font-size:11px}.details{padding:18px 24px 20px;border-left:3px solid #55dfa0;margin:18px 22px;background:#242e27;border-radius:0 11px 11px 0}.details .phase{font-size:10px;letter-spacing:1.5px;color:#7ac49a;text-transform:uppercase;font-weight:700}.details h3{font-size:17px;margin:8px 0;color:#f0f5f2}.details p{font-size:13px;line-height:1.6;margin:0;color:#bbcfc1}.example{margin-top:11px;font-size:12px;line-height:1.6;color:#83dfae}.foot{padding:0 24px 18px;font-size:10px;line-height:1.6;color:#7e9788}.tip{padding:8px 22px;font-size:10px;color:#849b8d}.key{display:inline-block;width:7px;height:7px;background:#65faae;border-radius:50%;margin-right:5px}
+@media(max-width:550px){.top{padding:16px}.top h2{font-size:17px}.details{margin:14px;padding:15px}.tools{padding:12px 14px}.position{width:100%;margin:3px 0 0}.live{margin-left:0}.foot{padding:0 16px 16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<section class="workflow" aria-label="Diagrama animado del agente AudRithm">
+<header class="top"><div><div class="brand">AUDRITHM · WORKFLOW</div><h2>Así se audita una decisión</h2></div><span class="live"><i></i>Recorrido ilustrativo</span></header>
+<div class="canvas fit" id="canvas">
+<svg viewBox="0 0 1310 410" xmlns="http://www.w3.org/2000/svg" aria-label="Datos, hipótesis, ejecutor, dos validadores, decisión, corrección, evidencia y revisión humana">
+ <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1L9 5L0 9" fill="none" stroke="#75b692" stroke-width="1.6"/></marker></defs>
+ <g id="wires">
+  <path id="data-hyp" class="wire" d="M128 187H222"/>
+  <path id="hyp-exec" class="wire" d="M298 187H392"/>
+  <path id="exec-integrity" class="wire" d="M468 187C530 187 520 92 582 92"/>
+  <path id="exec-optimality" class="wire" d="M468 187C530 187 520 272 582 272"/>
+  <path id="integrity-decision" class="wire" d="M658 92C720 92 718 187 782 187"/>
+  <path id="optimality-decision" class="wire" d="M658 272C720 272 718 187 782 187"/>
+  <path id="decision-evidence" class="wire" d="M858 187C925 187 915 92 982 92"/>
+  <path id="decision-correct" class="wire" d="M858 187C925 187 915 272 982 272"/>
+  <path id="correct-exec" class="wire" d="M1020 310V357Q1020 372 1003 372H447Q430 372 430 355V226" marker-end="url(#arrow)"/>
+  <path id="evidence-human" class="wire" d="M1058 92H1152"/>
+ </g>
+ <text class="branch-label" x="522" y="52">DOS VALIDADORES</text>
+ <text class="branch-label" x="897" y="103">ACEPTADO</text><text class="branch-label" x="894" y="301">RECHAZADO</text>
+ <text class="branch-label" x="663" y="359">CORREGIR Y VOLVER A VERIFICAR</text>
+ <g class="node" id="data" transform="translate(52 149)" tabindex="0" role="button" aria-label="Datos de entrada" style="--accent:#43d78d">
+  <rect class="box" width="76" height="76" rx="13"/><circle class="port" cx="0" cy="38" r="4"/><circle class="port" cx="76" cy="38" r="4"/>
+  <path class="symbol" d="M29 23L53 38L29 53Z" style="fill:#36c87f;stroke:none"/><text class="label" x="38" y="100">Datos</text><text class="small" x="38" y="116">Grafo y costos</text>
+ </g>
+ <g class="node" id="hyp" transform="translate(222 149)" tabindex="0" role="button" aria-label="Proponer hipótesis" style="--accent:#bb91f2">
+  <rect class="box" width="76" height="76" rx="13"/><circle class="port" cx="0" cy="38" r="4"/><circle class="port" cx="76" cy="38" r="4"/>
+  <path class="symbol" d="M27 51L29 42L47 24L55 32L37 50ZM43 28L51 36M27 56H54"/><text class="label" x="38" y="100">Proponer</text><text class="small" x="38" y="116">Hipótesis verificable</text>
+ </g>
+ <g class="node" id="exec" transform="translate(392 149)" tabindex="0" role="button" aria-label="Ejecutar algoritmo" style="--accent:#61bdf8">
+  <rect class="box" width="76" height="76" rx="13"/><circle class="port" cx="0" cy="38" r="4"/><circle class="port" cx="76" cy="38" r="4"/>
+  <path class="symbol" d="M29 27L20 38L29 49M47 27L56 38L47 49M42 22L34 54"/><text class="label" x="38" y="100">Ejecutar</text><text class="small" x="38" y="116">Prim · Kruskal · mutante</text>
+ </g>
+ <g class="node" id="integrity" transform="translate(582 54)" tabindex="0" role="button" aria-label="Verificar integridad" style="--accent:#72daae">
+  <rect class="box" width="76" height="76" rx="13"/><circle class="port" cx="0" cy="38" r="4"/><circle class="port" cx="76" cy="38" r="4"/>
+  <path class="symbol" d="M38 20L54 26V37Q54 49 38 57Q22 49 22 37V26ZM29 37L35 43L47 31"/><text class="label" x="38" y="100">Integridad</text><text class="small" x="38" y="116">Aristas · ciclos · cobertura</text>
+ </g>
+ <g class="node" id="optimality" transform="translate(582 234)" tabindex="0" role="button" aria-label="Verificar optimalidad" style="--accent:#f0c974">
+  <rect class="box" width="76" height="76" rx="13"/><circle class="port" cx="0" cy="38" r="4"/><circle class="port" cx="76" cy="38" r="4"/>
+  <path class="symbol" d="M22 53V35M34 53V28M46 53V20M20 58H57M25 25L35 18L46 12"/><text class="label" x="38" y="100">Optimalidad</text><text class="small" x="38" y="116">Costo · certificado · referencia</text>
+ </g>
+ <g class="node" id="decision" transform="translate(782 149)" tabindex="0" role="button" aria-label="Evaluar decisión" style="--accent:#4ec9ed">
+  <rect class="box" width="76" height="76" rx="13"/><circle class="port" cx="0" cy="38" r="4"/><circle class="port" cx="76" cy="38" r="4"/>
+  <path class="symbol" d="M21 25L39 38L21 51M39 38H56M48 30L56 38L48 46"/><text class="label" x="38" y="100">Decidir</text><text class="small" x="38" y="116">Aceptar · rechazar · sin evidencia</text>
+ </g>
+ <g class="node" id="correct" transform="translate(982 234)" tabindex="0" role="button" aria-label="Corregir y volver a ejecutar" style="--accent:#c098f2">
+  <rect class="box" width="76" height="76" rx="13"/><circle class="port" cx="0" cy="38" r="4"/><circle class="port" cx="38" cy="76" r="4"/>
+  <path class="symbol" d="M24 32A17 17 0 1 1 0 15M24 21V33H36M33 38L38 43L47 33"/><text class="label" x="38" y="100">Corregir</text><text class="small" x="38" y="116">Sustituir variante y repetir</text>
+ </g>
+ <g class="node" id="evidence" transform="translate(982 54)" tabindex="0" role="button" aria-label="Registrar evidencia" style="--accent:#45d995">
+  <rect class="box" width="76" height="76" rx="13"/><circle class="port" cx="0" cy="38" r="4"/><circle class="port" cx="76" cy="38" r="4"/>
+  <path class="symbol" d="M27 20H43L53 30V57H27ZM43 20V31H53M33 39H46M33 46H46M33 52H42"/><text class="label" x="38" y="100">Evidencia</text><text class="small" x="38" y="116">Log · certificado · matriz</text>
+ </g>
+ <g class="node" id="human" transform="translate(1152 54)" tabindex="0" role="button" aria-label="Revisión humana" style="--accent:#f1b77a">
+  <rect class="box" width="76" height="76" rx="13"/><circle class="port" cx="0" cy="38" r="4"/>
+  <circle class="symbol" cx="38" cy="28" r="9"/><path class="symbol" d="M22 56V51Q22 40 38 40Q54 40 54 51V56"/><text class="label" x="38" y="100">Juicio humano</text><text class="small" x="38" y="116">Interpretación y aprobación</text>
+ </g>
+</svg></div>
+<div class="tip"><span class="key"></span>El nodo activo y su conexión se iluminan. Puedes ampliar el diagrama con «Tamaño legible».</div>
+<div class="tools"><button class="btn primary" id="play">Pausar</button><button class="btn" id="next">Siguiente →</button><button class="btn" id="restart">Reiniciar</button><button class="btn" id="fit">Tamaño legible</button><span class="position" id="position"></span></div>
+<section class="details" aria-live="polite" aria-atomic="true"><div class="phase" id="phase"></div><h3 id="title"></h3><p id="description"></p><div class="example" id="example"></div></section>
+<footer class="foot">Animación explicativa del caso M01; no ejecuta una auditoría real. Los registros se recogen durante todo el proceso. Los validadores están separados; aquí se iluminan uno a uno para explicar sus funciones. Sin evidencia suficiente se detiene la conclusión y se solicita revisión. Generador actual: programático; IA como evolución futura.</footer>
+</section>
+<script>
+const sequence=[
+ ['data',[],'Entrada','Definimos los datos y la pregunta','El recorrido comienza con un grafo, sus conexiones candidatas y los costos que queremos minimizar.','Ejemplo: triángulo con costos 1, 2 y 4.'],
+ ['hyp',['data-hyp'],'Proponer','Formulamos una hipótesis comprobable','El generador propone que la variante evaluada produce una estructura válida y de costo mínimo. Todavía es una afirmación por verificar.','Hipótesis: «M01 devuelve un bosque válido y óptimo».'],
+ ['exec',['hyp-exec'],'Ejecutar','Ponemos la variante a prueba','El ejecutor corre el código permitido en un proceso separado y obtiene la solución y su tiempo. M01 es un mutante con orden de aristas invertido.','En el triángulo, M01 devuelve aristas de costo 4 y 2: total 6.'],
+ ['integrity',['exec-integrity'],'Verificar · 1 de 2','Comprobamos la integridad estructural','El primer validador verifica existencia y pesos de aristas, ausencia de ciclos, cobertura y conectividad por componente.','En este caso, la estructura es válida: integridad aprobada.'],
+ ['optimality',['exec-optimality'],'Verificar · 2 de 2','Exigimos un certificado de optimalidad','El segundo validador recalcula el costo y contrasta la propiedad del ciclo y una referencia independiente. Una estructura válida puede ser demasiado cara.','Costo observado 6; costo de referencia 3: optimalidad rechazada.'],
+ ['decision',['integrity-decision','optimality-decision'],'Decisión','Rechazamos la hipótesis con evidencia','El evaluador reúne ambos resultados. Como falla la optimalidad, rechaza la hipótesis para esta instancia y conserva el contraejemplo.','Decisión: Rechazado. La coincidencia de dos algoritmos no sustituye el certificado.'],
+ ['correct',['decision-correct'],'Corregir','Sustituimos la variante defectuosa','La corrección usa una implementación revisada en lugar del mutante. No se genera ni se ejecuta código nuevo de manera arbitraria.','Sustituimos M01 por Kruskal y volvemos al ejecutor.'],
+ ['exec',['correct-exec'],'Reejecutar','Probamos la alternativa corregida','El bucle de retorno representa una nueva ejecución que también debe pasar por los verificadores.','Kruskal devuelve costo 3 en el mismo triángulo.'],
+ ['integrity',['exec-integrity'],'Revalidar · 1 de 2','Volvemos a comprobar la estructura','La solución corregida no se acepta por su nombre: se comprueban de nuevo sus aristas y componentes.','Integridad de la solución corregida: aprobada.'],
+ ['optimality',['exec-optimality'],'Revalidar · 2 de 2','Volvemos a comprobar la optimalidad','El costo calculado, el declarado y la referencia coinciden, y el certificado no encuentra un intercambio mejor.','Costo 3; referencia 3: optimalidad aprobada.'],
+ ['decision',['integrity-decision','optimality-decision'],'Decisión','Aceptamos el resultado de esta instancia','La alternativa supera ambos validadores. Esta aceptación está limitada al caso y a la tolerancia numérica declarada.','Decisión: Aceptado. No demuestra corrección universal del programa.'],
+ ['evidence',['decision-evidence'],'Trazabilidad','Consolidamos la evidencia verificable','El log conserva hipótesis, entradas, resultados, certificados y corrección. Se genera la matriz de detección.','Evidencia descargable: JSON, JSONL y CSV; los tiempos deben provenir de ejecuciones reales.'],
+ ['human',['evidence-human'],'Juicio humano','Una persona interpreta los resultados y sus límites','El equipo revisa la evidencia y decide qué conclusiones puede defender. Optimalidad matemática no garantiza viabilidad operativa.','La revisión humana no se aprueba automáticamente y permanece pendiente hasta documentarse.']
+];
+let index=0,playing=false,timer=null;
+const nodeIds=['data','hyp','exec','integrity','optimality','decision','correct','evidence','human'];
+function paint(){const s=sequence[index],visited=new Set(sequence.slice(0,index).map(x=>x[0])),edges=new Set(sequence.slice(0,index).flatMap(x=>x[1]));nodeIds.forEach(id=>{const n=document.getElementById(id);n.classList.toggle('active',id===s[0]);n.classList.toggle('done',id!==s[0]&&visited.has(id));n.setAttribute('aria-current',id===s[0]?'step':'false')});document.querySelectorAll('.wire').forEach(e=>{e.classList.toggle('active',s[1].includes(e.id));e.classList.toggle('done',!s[1].includes(e.id)&&edges.has(e.id))});document.getElementById('phase').textContent=s[2];document.getElementById('title').textContent=s[3];document.getElementById('description').textContent=s[4];document.getElementById('example').textContent=s[5];document.getElementById('position').textContent='Paso '+(index+1)+' de '+sequence.length+' · '+(playing?'automático':'pausado');document.getElementById('play').textContent=playing?'Pausar':'Reproducir'}
+function pause(){playing=false;clearInterval(timer);timer=null;paint()}
+function start(){if(playing)return;playing=true;timer=setInterval(()=>{index=(index+1)%sequence.length;paint()},4500);paint()}
+document.getElementById('play').onclick=()=>playing?pause():start();
+document.getElementById('next').onclick=()=>{pause();index=(index+1)%sequence.length;paint()};
+document.getElementById('restart').onclick=()=>{const was=playing;pause();index=0;if(was)start();else paint()};
+document.getElementById('fit').onclick=()=>{const c=document.getElementById('canvas');c.classList.toggle('fit');document.getElementById('fit').textContent=c.classList.contains('fit')?'Tamaño legible':'Ver completo'};
+nodeIds.forEach(id=>{const n=document.getElementById(id);function select(){pause();index=sequence.findIndex(x=>x[0]===id);paint()}n.addEventListener('click',select);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}})});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+paint();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)start();
+</script></body></html>

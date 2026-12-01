@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-01T14:22:16.867046+00:00",
+  "url": "http://localhost:8511/",
+  "http_health": 200,
+  "visual_dashboard": true,
+  "live_demo": {
+    "cycles": 2,
+    "original": "Prim",
+    "original_cost": 3,
+    "mutant": "M01",
+    "mutant_cost": 6,
+    "decision": "Rechazado",
+    "correction": "Kruskal",
+    "corrected_cost": 3,
+    "corrected_decision": "Aceptado"
+  },
+  "public_deployment": false,
+  "branch": "feature/audrithm-enterprise-integration"
+}

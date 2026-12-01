@@ -1,0 +1,565 @@
+# PROYECTO: AudRithm Enterprise — Algorithm Intelligence & Decision Assurance
+
+## 1. Rol
+
+Actúa como arquitecto de software senior, desarrollador full stack especializado en Python y Streamlit, experto en análisis y diseño de algoritmos, QA Automation, UX/UI empresarial y diseño de productos SaaS.
+
+Necesito que analices, integres, desarrolles, pruebes y modernices dos proyectos existentes para convertirlos en una única plataforma empresarial denominada **AudRithm**.
+
+No quiero únicamente recomendaciones ni ejemplos de código. Necesito que trabajes directamente sobre los archivos del proyecto, implementes las funcionalidades, ejecutes las pruebas y verifiques los resultados.
+
+## 2. Contexto del proyecto
+
+Este proyecto nace en la Maestría en Tecnologías de la Información de la Universidad Nacional Experimental de Guayana (UNEG), en la asignatura Análisis y Diseño de Algoritmos, correspondiente al Equipo 5.
+
+Hemos desarrollado dos etapas:
+
+### Etapa 1 — AudRithm
+
+Repositorio:
+https://github.com/yrenecorralesg-ux/AudRithm.git
+
+Es nuestra aplicación principal y actualmente se encuentra desplegada.
+
+Contiene funcionalidades relacionadas con:
+
+- Algoritmo de Kadane.
+- Fuerza bruta.
+- Subarreglo de suma máxima.
+- Análisis de secuencias.
+- Comparación de algoritmos.
+- Experimentación y rendimiento.
+- Pruebas automatizadas.
+- Visualización de resultados.
+- Interfaz desarrollada con Streamlit.
+
+### Etapa 2 — Árbol de expansión mínima
+
+Repositorio:
+https://github.com/Joha0012/Bitacora-2-Arbol-de-expansion-minima-Prim-y-Kruskal.git
+
+Contiene funcionalidades relacionadas con:
+
+- Algoritmo de Prim.
+- Algoritmo de Kruskal.
+- Union-Find.
+- Grafos ponderados.
+- Árboles de expansión mínima.
+- Optimización de redes.
+- Planificación de infraestructura eléctrica.
+- Caso de estudio de Ciudad Guayana, Venezuela.
+- Pruebas unitarias, diferenciales y basadas en propiedades.
+- Experimentos de rendimiento.
+
+### Etapa 3 — Proyecto integrador
+
+La profesora solicita desarrollar un agente de auditoría algorítmica que permita verificar de manera independiente la correctitud y optimalidad de los algoritmos.
+
+El documento oficial de requisitos es:
+
+`Proyecto_Integrador_Agente_Auditoria_Guia_Corregida.pdf`
+
+Lee completamente este documento antes de implementar. Debe considerarse la fuente oficial de los requisitos académicos.
+
+También puedo proporcionar una primera versión integrada:
+
+`AudRithm-integrado-prototipo.zip`
+
+Si está disponible, analízala como referencia, pero no asumas que sus implementaciones son correctas. Verifica el código y ejecuta las pruebas.
+
+## 3. Objetivo estratégico
+
+Convertir AudRithm en una plataforma empresarial de análisis, optimización y auditoría algorítmica orientada a la toma de decisiones.
+
+Nombre comercial:
+
+**AudRithm — Algorithm Intelligence & Decision Assurance**
+
+Eslogan:
+
+**Decisiones inteligentes. Resultados verificables.**
+
+La plataforma debe permitir que una organización:
+
+- Analice información.
+- Compare alternativas algorítmicas.
+- Optimice costos y recursos.
+- Evalúe el rendimiento de diferentes soluciones.
+- Detecte resultados incorrectos.
+- Identifique riesgos.
+- Obtenga recomendaciones justificadas.
+- Genere evidencias verificables.
+- Tome decisiones respaldadas por datos.
+
+No quiero que la aplicación parezca una colección de ejercicios universitarios. Quiero que tenga una identidad empresarial unificada, profesional, moderna, escalable y potencialmente comercializable.
+
+## 4. Reglas fundamentales de integración
+
+- AudRithm debe ser el repositorio principal.
+- Preservar las funcionalidades existentes que operan correctamente.
+- No eliminar código sin analizar sus dependencias.
+- Conservar las contribuciones originales de los integrantes.
+- Reutilizar las implementaciones existentes de los algoritmos.
+- Integrar la lógica de Prim y Kruskal dentro de AudRithm.
+- Unificar las interfaces en Streamlit.
+- Evitar mantener múltiples aplicaciones o servidores innecesarios.
+- Separar la lógica de negocio de la interfaz gráfica.
+- Mantener una arquitectura modular y extensible.
+- Preservar la compatibilidad con el despliegue actual.
+- No realizar cambios directamente sobre la rama main.
+- No ejecutar push, merge ni despliegues sin mi autorización.
+- No inventar resultados, pruebas, métricas, commits ni evidencias.
+- No incluir credenciales ni secretos dentro del repositorio.
+
+Crea una rama de trabajo denominada:
+
+`feature/audrithm-enterprise-integration`
+
+Si ya existe, inspecciona su estado antes de utilizarla.
+
+## 5. Módulos funcionales
+
+### Módulo 1 — Centro de decisiones
+
+Construir un dashboard ejecutivo que muestre:
+
+- Algoritmos disponibles.
+- Capacidades de negocio.
+- Resultados de análisis.
+- Costos optimizados.
+- Estado de las auditorías.
+- Riesgos detectados.
+- Comparación de alternativas.
+- Recomendaciones.
+- Acceso a los módulos principales.
+
+Los indicadores deben provenir de ejecuciones reales. Si se utilizan datos de demostración, identificarlos explícitamente como tales.
+
+### Módulo 2 — Inteligencia financiera y análisis de secuencias
+
+Reutilizar Kadane y fuerza bruta.
+
+Orientar las funcionalidades a casos empresariales como:
+
+- Análisis de rentabilidad acumulada.
+- Identificación de períodos de mayor beneficio.
+- Análisis de ventas.
+- Evaluación de ganancias y pérdidas.
+- Análisis de series numéricas.
+- Comparación de rendimiento algorítmico.
+
+Permitir ingreso manual de datos y carga de archivos CSV cuando sea viable.
+
+Mostrar resultados, intervalo óptimo, gráficas, tiempos de ejecución, interpretación empresarial y limitaciones.
+
+No confundir el subarreglo de suma máxima con una predicción financiera.
+
+### Módulo 3 — Optimización de infraestructura y redes
+
+Integrar Prim, Kruskal y Union-Find.
+
+Permitir:
+
+- Crear o cargar grafos ponderados.
+- Configurar nodos, conexiones y costos.
+- Seleccionar el algoritmo.
+- Comparar Prim y Kruskal.
+- Visualizar la red original.
+- Visualizar el árbol o bosque de expansión mínima.
+- Identificar conexiones seleccionadas y descartadas.
+- Calcular costos totales.
+- Detectar componentes desconectados.
+- Comparar tiempos de ejecución.
+- Interpretar resultados desde el punto de vista empresarial.
+
+Utilizar como caso de demostración el escenario existente de Ciudad Guayana, preservando sus datos originales y aclarando si son sintéticos.
+
+Considerar aplicaciones en energía, telecomunicaciones, fibra óptica e infraestructura empresarial.
+
+No confundir un árbol de expansión mínima con un algoritmo de rutas más cortas.
+
+### Módulo 4 — Agente de auditoría algorítmica
+
+Este es el módulo prioritario para la entrega académica.
+
+Implementar una arquitectura compuesta por:
+
+1. Generador de hipótesis.
+2. Ejecutor.
+3. Evaluador independiente.
+4. Validadores deterministas.
+5. Banco de mutantes.
+6. Registro de evidencias.
+7. Juicio humano.
+
+Implementar el ciclo:
+
+Proponer → Ejecutar → Verificar → Corregir.
+
+Cada hipótesis debe tener un identificador, una condición verificable, resultados esperados, resultados observados y una decisión.
+
+Clasificar las decisiones como:
+
+- Aceptado.
+- Rechazado.
+- Sin evidencia suficiente.
+
+El agente puede utilizar un generador programático sin depender obligatoriamente de una API de IA.
+
+No delegar la decisión final de correctitud a un modelo de lenguaje.
+
+El alcance prioritario de auditoría profunda es Prim y Kruskal. La auditoría de Kadane y fuerza bruta puede incorporarse posteriormente sin comprometer la entrega principal.
+
+### Módulo 5 — Laboratorio de rendimiento
+
+Permitir comparar:
+
+- Tiempo de ejecución.
+- Tamaño de entrada.
+- Número de vértices y aristas.
+- Escalabilidad.
+- Complejidad teórica.
+- Mediana.
+- Dispersión.
+- Resultados de múltiples repeticiones.
+
+Implementar experimentos reproducibles con semillas fijas y familias de entradas aleatorias, estructuradas y adversas.
+
+Guardar datos crudos y generar gráficas a partir de resultados reales.
+
+No afirmar que una medición aislada demuestra una cota de complejidad.
+
+### Módulo 6 — Reportes y trazabilidad
+
+Permitir consultar y exportar:
+
+- Resultados de análisis.
+- Evidencias de auditoría.
+- Matriz de detección.
+- Resultados experimentales.
+- Certificados.
+- Historial de ejecuciones.
+- Recomendaciones.
+- Limitaciones.
+- Logs.
+
+Priorizar formatos CSV, JSON y reportes ejecutivos descargables. Incorporar PDF si resulta viable sin comprometer los requisitos prioritarios.
+
+## 6. Validadores deterministas obligatorios
+
+Implementar como mínimo dos validadores independientes.
+
+### Validador 1 — Integridad estructural
+
+Verificar:
+
+- Existencia de las aristas seleccionadas en el grafo original.
+- Correspondencia de sus pesos.
+- Ausencia de ciclos.
+- Cobertura de los vértices.
+- Conectividad dentro de cada componente original.
+- Cantidad correcta de aristas.
+- Tratamiento correcto de grafos desconectados.
+
+Para un bosque con n vértices y c componentes, verificar que tenga n-c aristas, junto con las demás propiedades estructurales.
+
+### Validador 2 — Optimalidad
+
+Verificar:
+
+- Correspondencia entre costo declarado y costo calculado.
+- Optimalidad del árbol o bosque.
+- Propiedad del corte o certificado equivalente debidamente justificado.
+- Comparación con una referencia independiente, como NetworkX.
+
+No utilizar únicamente la coincidencia entre Prim y Kruskal como prueba de correctitud, porque ambos podrían contener errores.
+
+Considerar que dos árboles distintos pueden ser igualmente óptimos cuando existen pesos repetidos.
+
+Cada validador debe incluir pruebas positivas y al menos cuatro pruebas negativas independientes.
+
+## 7. Banco de mutantes
+
+Implementar inicialmente:
+
+- M01: Kruskal ordena las aristas de mayor a menor peso.
+- M02: Kruskal omite la comprobación de ciclos.
+- M03: Prim termina prematuramente y deja vértices alcanzables sin conectar.
+
+Para la entrega final, ampliar a seis mutantes como mínimo, incluyendo errores sutiles de índices, fronteras, condiciones u orden de operaciones.
+
+Cada mutante debe representar una modificación real de la lógica algorítmica, no simplemente una salida incorrecta fabricada.
+
+Documentar:
+
+- Algoritmo original.
+- Error introducido.
+- Hipótesis que permite detectarlo.
+- Prueba ejecutada.
+- Validador responsable.
+- Resultado observado.
+- Impacto empresarial.
+- Clasificación como verdadero positivo, falso positivo o falso negativo cuando corresponda.
+
+Generar automáticamente la matriz de detección.
+
+## 8. Requisitos académicos y fechas
+
+### Martes 1 de diciembre de 2026 — Prototipo funcional
+
+Prioridad máxima:
+
+- Repositorio con versión v0.1-parte1.
+- Comando único de ejecución.
+- Dos validadores funcionales.
+- Cuatro pruebas negativas por cada validador.
+- Tres mutantes.
+- Un ciclo completo del agente registrado.
+- Medición preliminar.
+- Registro inicial de IA.
+- Semáforo de uso de IA.
+- Entorno aislado declarado.
+- Demostración funcional.
+- Máximo cinco diapositivas.
+- Exposición de diez minutos y cinco minutos de preguntas.
+
+La aplicación debe permitir demostrar en vivo un algoritmo correcto y un mutante rechazado, mostrando el log y la evidencia correspondiente.
+
+### Viernes 4 de diciembre de 2026 — Entrega final
+
+- Versión v1.0-final.
+- Seis mutantes como mínimo.
+- Dos ciclos completos del agente como mínimo.
+- Criterio de parada declarado.
+- Pruebas unitarias.
+- Pruebas basadas en propiedades con Hypothesis.
+- Pruebas diferenciales.
+- Validadores y certificados.
+- Experimentos reproducibles.
+- Matriz de detección.
+- Bitácora consolidada.
+- Datos crudos.
+- Informe técnico de máximo doce páginas más anexos.
+- Video breve de respaldo.
+- Demostración integral.
+- Análisis crítico y limitaciones.
+
+Documentar al menos un caso real en el que el generador o la IA propuso una afirmación falsa o no verificable y el evaluador la rechazó.
+
+No fabricar este caso. Si todavía no existe evidencia, declararlo como pendiente.
+
+## 9. Arquitectura del repositorio
+
+Utilizar como referencia la siguiente estructura, adaptándola al código existente para evitar migraciones innecesarias:
+
+```text
+AudRithm/
+├── app.py
+├── pages/
+├── src/
+├── algorithms/
+│   ├── sequences/
+│   └── graphs/
+├── agent/
+│   ├── generator.py
+│   ├── executor.py
+│   ├── evaluator.py
+│   └── orchestrator.py
+├── validators/
+├── mutants/
+├── tests/
+├── experiments/
+├── data/
+├── logs/
+├── bitacora/
+├── report/
+├── assets/
+├── .streamlit/
+├── .github/
+├── requirements.txt
+├── run_all.sh
+├── run_all.ps1
+└── README.md
+```
+
+Respetar las carpetas obligatorias establecidas por la profesora.
+
+Evitar duplicar implementaciones de los mismos algoritmos.
+
+Configurar dependencias con versiones compatibles y reproducibles.
+
+Proporcionar un comando único que ejecute pruebas, auditorías y experimentos desde un clon limpio.
+
+Mantener compatibilidad con Windows y con el entorno de despliegue actual.
+
+## 10. Diseño UX/UI empresarial
+
+Modernizar la interfaz sin perder la identidad visual existente de AudRithm.
+
+Características deseadas:
+
+- Diseño profesional tipo SaaS empresarial.
+- Navegación lateral organizada.
+- Dashboard ejecutivo.
+- Indicadores visuales.
+- Tarjetas de métricas.
+- Gráficas interactivas cuando aporten valor.
+- Visualización de grafos.
+- Tablas comparativas.
+- Estados de auditoría claramente diferenciados.
+- Diseño adaptable a diferentes resoluciones.
+- Consistencia tipográfica y cromática.
+- Iconografía profesional.
+- Experiencia de usuario intuitiva.
+- Mensajes de error comprensibles.
+
+Menú principal propuesto:
+
+- Centro de decisiones.
+- Inteligencia financiera.
+- Optimización de redes.
+- Auditoría algorítmica.
+- Laboratorio de rendimiento.
+- Reportes.
+- Trazabilidad.
+- Acerca de AudRithm.
+
+Conservar los logos, colores y recursos gráficos existentes cuando sean adecuados.
+
+Evitar que los nombres de las bitácoras académicas sean el elemento principal de navegación.
+
+Cada módulo debe explicar qué problema empresarial resuelve, qué datos necesita, qué resultado produce y cuáles son sus limitaciones.
+
+## 11. Enfoque de negocio
+
+La plataforma debe responder preguntas como:
+
+- ¿Qué algoritmo conviene utilizar y bajo qué condiciones?
+- ¿Cuál es el costo mínimo de conectar una infraestructura?
+- ¿Qué riesgo existe si un algoritmo devuelve una solución incorrecta?
+- ¿Una solución más barata cumple todas las restricciones?
+- ¿Cómo sabemos que el resultado es óptimo?
+- ¿Qué evidencia respalda la recomendación?
+- ¿Qué sucede si la entrada cambia?
+- ¿Qué limitaciones tiene la solución?
+- ¿Cuándo debe intervenir una persona?
+
+Las recomendaciones deben estar fundamentadas en resultados verificables y no en afirmaciones genéricas.
+
+Diferenciar claramente entre:
+
+- Optimalidad matemática.
+- Factibilidad operativa.
+- Conveniencia empresarial.
+
+Por ejemplo, una red de expansión mínima puede minimizar costos, pero no garantiza redundancia, capacidad eléctrica, tolerancia a fallos ni continuidad del servicio. Estas limitaciones deben mostrarse al usuario.
+
+## 12. Seguridad, calidad y trazabilidad
+
+- Ejecutar pruebas en un entorno aislado.
+- No utilizar credenciales ni datos laborales.
+- Evitar accesos innecesarios a la red.
+- No ejecutar código generado sin inspección.
+- Validar entradas de usuario.
+- Controlar excepciones.
+- Limitar tamaños de entrada cuando corresponda.
+- Evitar dependencias innecesarias.
+- Registrar versiones, semillas, comandos y resultados.
+- Utilizar logs JSONL para el agente.
+- Mantener trazabilidad de los cambios.
+- Registrar el uso de IA y las decisiones humanas.
+- No presentar el MVP como un producto certificado o listo para producción.
+
+## 13. Metodología de trabajo
+
+Trabaja en el siguiente orden:
+
+### Fase A — Diagnóstico
+
+1. Inspecciona ambos repositorios.
+2. Identifica la arquitectura y dependencias actuales.
+3. Identifica funcionalidades reutilizables.
+4. Revisa los algoritmos y las pruebas.
+5. Lee la guía oficial de la profesora.
+6. Ejecuta las pruebas existentes cuando sea posible.
+7. Identifica incompatibilidades, riesgos y requisitos pendientes.
+8. Presenta un plan breve de integración.
+
+### Fase B — Integración
+
+1. Crea la rama de trabajo.
+2. Integra Prim y Kruskal en AudRithm.
+3. Conserva Kadane y fuerza bruta.
+4. Unifica dependencias.
+5. Construye los servicios compartidos.
+6. Implementa la navegación empresarial.
+7. Verifica que las funcionalidades originales continúen funcionando.
+
+### Fase C — Auditoría
+
+1. Implementa los validadores.
+2. Implementa los mutantes.
+3. Implementa el agente.
+4. Implementa el registro JSONL.
+5. Ejecuta las pruebas positivas, negativas y diferenciales.
+6. Genera la matriz de detección.
+7. Ejecuta una auditoría completa.
+8. Registra evidencias reales.
+
+### Fase D — Validación y presentación
+
+1. Ejecuta la suite completa de pruebas.
+2. Inicia Streamlit.
+3. Verifica las pantallas y los flujos principales.
+4. Corrige errores.
+5. Ejecuta el experimento preliminar.
+6. Actualiza README y bitácora.
+7. Prepara el escenario de demostración.
+8. Genera el contenido de las cinco diapositivas.
+9. Documenta pendientes para el viernes.
+
+## 14. Criterios de aceptación
+
+Consideraré satisfactoria la integración cuando:
+
+- Exista una única aplicación AudRithm.
+- Los cuatro algoritmos estén disponibles.
+- Las funcionalidades anteriores sigan operativas.
+- Prim y Kruskal puedan compararse sobre una misma entrada.
+- El agente pueda auditar resultados.
+- Los validadores rechacen soluciones incorrectas.
+- Los mutantes sean ejecutables y detectables mediante casos adecuados.
+- Las pruebas produzcan resultados verificables.
+- La aplicación tenga una presentación empresarial coherente.
+- Exista un comando único de ejecución.
+- Se cumplan los requisitos prioritarios de la profesora.
+- El despliegue original no haya sido afectado.
+
+## 15. Entregables finales de tu trabajo
+
+Al finalizar, proporciona:
+
+- Resumen de cambios implementados.
+- Archivos creados y modificados.
+- Arquitectura resultante.
+- Comandos de instalación y ejecución.
+- Resultados reales de las pruebas.
+- Resultados reales de las auditorías.
+- Matriz de detección.
+- Requisitos académicos cumplidos y pendientes.
+- Limitaciones identificadas.
+- Instrucciones de despliegue.
+- Guion para la demostración.
+- Propuesta de commits descriptivos.
+
+No declares una funcionalidad terminada si no has podido verificarla. Distingue entre implementado, probado, pendiente y bloqueado.
+
+## 16. Instrucción de inicio
+
+Comienza ahora inspeccionando el directorio de trabajo, los repositorios disponibles, el prototipo integrado si existe y el PDF de requisitos.
+
+Después del diagnóstico, procede con la implementación sin detenerte únicamente en recomendaciones, salvo que encuentres un bloqueo real o necesites autorización para una acción irreversible.
+
+Prioriza un prototipo funcional para la exposición del martes 1 de diciembre de 2026. Posteriormente, prepara la evolución hacia la entrega final del viernes.
+
+El objetivo final es transformar AudRithm en una plataforma empresarial de inteligencia algorítmica y aseguramiento de decisiones, con una base académica rigurosa y potencial comercial.

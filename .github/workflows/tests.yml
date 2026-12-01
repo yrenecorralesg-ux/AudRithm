@@ -14,9 +14,12 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -r requirements.txt
-      - run: python run_pipeline.py --qa-only
+      - run: python run_enterprise.py
+      - run: python scripts/check_enterprise.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: qa-python-${{ matrix.python }}
-          path: results/qa_results.json
+          path: |
+            logs/
+            experiments/enterprise_results/

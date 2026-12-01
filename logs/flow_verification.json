@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-01T15:01:49.797213+00:00",
+  "page": "Centro de decisiones",
+  "asset": "assets/agent_flow.html",
+  "asset_sha256": "c72be38bfce44c6bb5501090f0fc49bdf7816d2dc69c9cbe46f5a44c1a6bd3c9",
+  "automatic_transition": "etapa 1 -> etapa 2 observada en navegador",
+  "pause": true,
+  "restart": true,
+  "next": true,
+  "direct_selection": true,
+  "illustrative_only": true,
+  "published": false
+}

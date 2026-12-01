@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-01T15:11:32.735736+00:00",
+  "asset": "assets\\agent_workflow.html",
+  "asset_sha256": "698b63d6c4c23da01039a39f92c07b5908f9c517598601ac2c208ce8ebe4c1f8",
+  "browser_verified": [
+    "rendered 9 SVG nodes and curved branches",
+    "pause",
+    "next to step 2",
+    "restart",
+    "automatic step 1 to 2"
+  ],
+  "sequence_steps": 13,
+  "public_deployment": false
+}

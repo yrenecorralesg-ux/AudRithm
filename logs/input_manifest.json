@@ -1,0 +1,18 @@
+{
+  "reference_commit": "bee5cb7c75b9bc2a6d222933893db74f34a48f56",
+  "baseline_commit": "f4a21cf37dbf1a2dfdd0f4c3fd72b3516c9775bc",
+  "inputs": {
+    "Proyecto_Integrador_Agente_Auditoria_Guia_Corregida.pdf": {
+      "sha256": "2d2313ceef00966de450c21ad36ce1de816e98c2c17d0f8d709137c130a01e4e",
+      "size": 166266
+    },
+    "AudRithm-integrado-prototipo.zip": {
+      "sha256": "db2f071b8ac50e136c529670c5ef5f6586112621ccedd550ef7b67eaf245ef2a",
+      "size": 2130588
+    },
+    "Bitacora-2-Arbol-de-expansion-minima-Prim-y-Kruskal-main.zip": {
+      "sha256": "1b8fa18b4e2bb69b722227fad5c3b63f0e0ae4cb1409cc43d89f6b85a59e74ee",
+      "size": 270860
+    }
+  }
+}

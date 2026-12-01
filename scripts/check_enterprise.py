@@ -1,0 +1,37 @@
+"""AppTest de ocho módulos, flujos originales y auditoría real de demo."""
+from pathlib import Path
+import json
+from datetime import datetime, timezone
+from streamlit.testing.v1 import AppTest
+
+ROOT=Path(__file__).resolve().parents[1]
+app=AppTest.from_file(str(ROOT/'app.py'),default_timeout=90).run()
+assert not app.exception,app.exception
+views=['Centro de decisiones','Inteligencia financiera','Optimización de redes','Auditoría algorítmica','Laboratorio de rendimiento','Reportes','Trazabilidad','Acerca de AudRithm']
+checked=[]
+for view in views:
+    app.sidebar.radio[0].set_value(view).run()
+    assert not app.exception,(view,app.exception)
+    if view=='Inteligencia financiera':
+        next(b for b in app.button if b.label=='Ejecutar análisis').click().run()
+        assert not app.exception,app.exception
+        assert any(m.value=='6' for m in app.metric)
+    elif view=='Optimización de redes':
+        next(b for b in app.button if b.label=='Comparar alternativas').click().run()
+        assert not app.exception,app.exception
+        assert 'network_analysis' in app.session_state
+    elif view=='Auditoría algorítmica':
+        next(b for b in app.button if b.label=='Ejecutar auditoría').click().run()
+        assert not app.exception,app.exception
+        report=app.session_state['enterprise_audit']
+        assert any(r['evaluation']['decision']=='Rechazado' for r in report['records'])
+        assert any(r['evaluation']['decision']=='Aceptado' for r in report['records'])
+    elif view=='Laboratorio de rendimiento':
+        app.radio[0].set_value('Secuencias').run()
+        assert not app.exception,app.exception
+        next(s for s in app.selectbox if s.label=='Vista').set_value('Resultados').run()
+        assert not app.exception,app.exception
+    print('OK:',view)
+    checked.append(view)
+(ROOT/'logs/app_enterprise.json').write_text(json.dumps(dict(date=datetime.now(timezone.utc).isoformat(),views=checked,
+    exceptions=0,sequence_example_sum=6,network_comparison=True,mutant_rejected=True),indent=2,ensure_ascii=False),encoding='utf-8')

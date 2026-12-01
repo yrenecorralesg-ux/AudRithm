@@ -1,78 +1,154 @@
-# AudRithm · Laboratorio de Análisis de Algoritmos
+# AudRithm Enterprise
 
-Aplicación académica real en español para la Bitácora 1 del equipo 5: subarreglo de suma máxima, Kadane Θ(n) frente a fuerza bruta Θ(n²). Implementación de referencia asistida por IA, pendiente de aportes, revisión y aprobación del equipo. La web complementa el informe obligatorio.
+**Algorithm Intelligence & Decision Assurance**
+Decisiones inteligentes. Resultados verificables.
 
-## Requisitos e instalación
+Aplicación única Python/Streamlit del Equipo 5, UNEG. Integra secuencias
+(Kadane y fuerza bruta), redes (Prim y Kruskal con Union-Find) y auditoría
+independiente con generador programático. Prototipo académico con presentación
+empresarial: no certificado ni listo para operación crítica.
 
-Python 3.11 o 3.13. Entorno de medición inicial: Python 3.13.3 en Windows; versiones efectivas y plataforma en results/experiment_metadata.json. Git para publicar. Dependencias directas fijadas en requirements.txt; no se requieren cuentas para usar el laboratorio.
+## Estado de trabajo
+Integración Enterprise autorizada para publicación el 1 de diciembre de 2026.
+La aplicación Streamlit usa `app.py` en la rama `main`. Incluye el diagrama
+animado de auditoría en Inicio. `VERSION` conserva el identificador académico;
+la revisión humana de las conclusiones sigue pendiente.
 
-PowerShell, desde la carpeta raíz de este repositorio:
+## Instalación y comando único
+Python 3.13 recomendado; CI conserva Python 3.11 y 3.13. No usar datos laborales
+ni credenciales. Los paquetes se instalan en una venv exclusiva. Desde la raíz:
+
+Windows PowerShell:
 
 ```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pytest tests -q
-.\.venv\Scripts\python.exe run_pipeline.py
-.\.venv\Scripts\python.exe scripts/build_report.py
+powershell -ExecutionPolicy Bypass -File .\run_all.ps1
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Linux/macOS (también se admite Python 3.11):
+El Bypass anterior afecta solo al proceso invocado, no cambia la política del
+sistema. Si la política permite scripts, basta `./run_all.ps1`.
+
+Linux/macOS:
 
 ```bash
-python3.13 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m pytest tests -q
-.venv/bin/python run_pipeline.py
-.venv/bin/python scripts/build_report.py
+sh run_all.sh
 .venv/bin/python -m streamlit run app.py
 ```
 
-No hace falta activar el entorno ni cambiar la política de ejecución de PowerShell. `python run_pipeline.py --qa-only` genera únicamente evidencia QA. El pipeline completo detiene la ejecución al fallar QA, mide, exporta y genera gráficas. No inicia Streamlit ni ejecuta experimentos al abrir la web.
+Los scripts crean venv, instalan requirements.txt y ejecutan QA, dos ciclos de
+auditoría y experimentos. Instalación inicial requiere acceso al registro de
+paquetes. Los algoritmos y la auditoría no requieren servicios de red.
+En un entorno ya instalado: `python run_enterprise.py`.
+No se ejecutan experimentos al abrir la interfaz.
 
-requirements-lock.txt registra el entorno Windows/Python 3.13 observado, incluidas herramientas de inspección. Para despliegue o Python 3.11 usar requirements.txt: el resolvedor elegirá dependencias transitivas compatibles (por ejemplo, una versión de NumPy compatible con Python 3.11).
+Comandos individuales (usar el Python de la venv):
 
-La comprobación funcional adicional se ejecuta con `python scripts/check_app.py` (seis vistas y ejemplo real). En entornos de desarrollo empaquetados que activen `global.developmentMode`, añadir `--global.developmentMode false` al comando de Streamlit si se configura un puerto explícito.
+```text
+python -m pytest tests -q
+python scripts/check_enterprise.py
+python run_pipeline.py --qa-only
+```
 
-## Arquitectura y estructura
+El pipeline histórico de secuencias y sus comandos siguen documentados en
+`docs/README_bitacora1.md`. Sus resultados archivados conservan fecha y entorno
+originales; no son mediciones de la integración nueva.
 
-- app.py: seis vistas mediante navegación lateral, sin pantalla adicional.
-- src/audrithm/algorithms.py: funciones puras, contrato, desempate y traza.
-- experiment.py: mediciones pareadas, límite de tamaño y presupuesto temporal.
-- qa.py: suite fija de Pytest con timeout y evidencia JSON.
-- visualization.py: Pandas, medianas, razones y Matplotlib.
-- reporting.py y docs/: ocho secciones académicas, transparencia y responsabilidades.
-- tests/: casos, oráculo independiente exhaustivo y comparación diferencial.
-- run_pipeline.py: orquestación CLI sin interfaz.
-- scripts/build_report.py: PDF borrador con evidencia real.
-- results/: CSV, metadatos JSON, evidencia QA, tabla y PNG de ambas escalas.
-- output/pdf/: Equipo_5_Bitacora1.pdf (borrador para revisión).
-- .github/workflows/tests.yml: QA en push y pull request sobre Python 3.11/3.13.
+## Arquitectura y módulos
+- app.py: punto de entrada único; enterprise_entry.py organiza ocho vistas.
+- ui_enterprise.py: dashboard, CSV de series/redes, comparación, auditoría,
+  reportes y rendimiento. legacy_views.py encapsula las vistas originales.
+- src/audrithm/: motores y servicios de secuencias preservados.
+- src/{grafo,prim,kruskal,union_find,mst_algorithms,planificador}.py:
+  motores originales de Bitácora 2, conservados sin reatribuirlos.
+- algorithms/graphs.py: fachada de entrada, serialización y Prim por componente.
+- agent/: generator propone; executor ejecuta variante fija con timeout;
+  evaluator verifica; orchestrator registra ciclos y correcciones.
+- validators/mst.py: integridad independiente por DFS, optimalidad por
+  certificado de ciclo y referencia NetworkX 3.4.2.
+- mutants/mst.py: seis alteraciones reales de orden, ciclos, parada y fronteras.
+- tests/: suites heredadas y nuevas; Hypothesis, diferencial y negativas.
+- experiments/enterprise.py: medición pareada y agregación de medianas/dispersión.
+- logs/: JSONL, certificados, matriz, manifest, QA y evidencia de interfaz.
+- bitacora/: matriz y avance; report/: contenido del expediente y cinco diapositivas.
 
-## Contrato y validación
+## Contratos y limitaciones
+Secuencias: entre 1 y 1000 enteros en la web; vacío produce ValueError en el motor.
+El resultado es suma, intervalo inclusivo base cero y subarreglo. Los empates
+usan menor inicio y después menor fin. El CSV requiere columna entera; los datos
+históricos describen beneficios observados, no predicción financiera.
 
-Entrada no vacía de int de Python (sin bool); vacío produce ValueError. Índices inclusivos desde cero; desempate por menor inicio y después menor fin. Ambos motores mantienen la entrada intacta y devuelven suma, índices y tupla del subarreglo. Incluye función max_sum. El límite web es 1000 elementos de hasta diez dígitos y no se utiliza eval. La fuerza bruta usa exactamente dos bucles y suma acumulada.
+Redes: grafo simple no dirigido, costos finitos no negativos, sin lazos,
+máximo 300 vértices y 10000 conexiones en el adaptador. Duplicados conservan el
+menor costo conforme a Grafo original. CSV origen,destino,costo; los nombres se
+mapean a índices y se pueden declarar nodos aislados. Desconectados devuelven
+bosque por componente, nunca conectividad ficticia. MST no es ruta más corta,
+no garantiza redundancia, capacidad eléctrica ni continuidad. Los costos de
+Ciudad Guayana se preservan como ejemplo académico no verificado operacionalmente.
 
-## Experimentos e interpretación
+## Validadores y certificados
+Integridad verifica existencia/pesos, endpoints, duplicados, ciclos, componentes
+y n-c aristas. No usa el Union-Find del motor. Optimalidad exige estructura válida,
+recalcula costo, comprueba caminos/cortes fundamentales y compara costo con
+NetworkX (Boruvka con pesos distintos; Kruskal de biblioteca con empates).
+No exige igual conjunto de aristas ante varios óptimos. Tolerancia numérica:
+relativa y absoluta 1e-12. Se validan instancias, no corrección universal.
+El costo del verificador se mantiene fuera del cronometraje del motor.
 
-Semilla 20261105; seis tamaños duplicados de 100 a 3200; cinco repeticiones por algoritmo, 60 observaciones. Entradas generadas antes de medir, compartidas en cada par, orden alternado y calentamiento previo. perf_counter_ns mide únicamente la llamada del motor. CSV incluye algoritmo, tamaño, repetición, semilla, tiempo en ns, orden y conteo dominante. Exportación y gráficos quedan fuera del cronometraje.
+## Agente y mutaciones
+Ciclo proponer -> ejecutar -> verificar -> corregir. Dos ciclos, cinco casos y
+8 variantes: máximo 80 hipótesis. Cada hipótesis tiene ID, entrada, expectativa,
+observación, certificado, decisión y corrección. Se detiene al completar ese
+presupuesto; no se afirma convergencia ilimitada. Corregir sustituye una variante
+rechazada por un motor revisado y lo vuelve a verificar: no genera código nuevo.
 
-summary.csv contiene medianas en ns y razones únicamente entre tamaños duplicados. Las gráficas muestran ms. Las razones ideales 2 y 4 son orientativas; ruido, reloj, calentamiento, costo de contrato/salida y entorno influyen. Los conteos n-1 y n(n+1)/2 complementan tiempos cortos. Los experimentos no prueban una cota asintótica. Ver docs/complexity.md para modelo RAM, sumatorias, casos y constantes formales.
+Decisiones: Aceptado, Rechazado, Sin evidencia suficiente. Errores/timeout no se
+confunden con aceptación. M01 orden inverso, M02 sin control de ciclos, M03 corte
+prematuro, M04 omitir ceros, M05 omitir arista final, M06 excluir índice cero.
+La matriz VP/FN es detección de variantes sembradas por caso; sobrevivir en una
+entrada que no activa el defecto no demuestra que haya una salida incorrecta.
+Los originales se clasifican VN/FP. Cada mutante debe tener al menos un detector.
 
-Límites: máximo 3200 y cinco repeticiones; presupuesto de 90 s comprobado entre llamadas. No es interrupción dura de una llamada en curso. Los experimentos web son por sesión y no sustituyen el CSV archivado; descargar sus artefactos. Los archivos QA incluyen fecha, commit y hash fuente. No se afirma cobertura ni se inventa estado de validación. El entorno público puede producir otros tiempos.
+Un rechazo real de la afirmación del generador se conserva en
+logs/refuted_generator_claim.json. Se declara que es sobre un mutante sembrado,
+no un fallo espontáneo de un LLM. Revisión y justificación humana se exportan
+por separado; la aplicación no las inventa ni las aprueba automáticamente.
 
-## Publicación
+## Rendimiento y evidencia
+Semilla 20261201 con derivación documentada por caso. Familias aleatoria, cadena
+estructurada y densa adversa con empates; tamaños 8,16,32,64,128; cinco repeticiones
+por algoritmo, total 150 observaciones si se completa. Entradas generadas antes,
+mismas entradas por par, calentamiento y orden alternado. perf_counter_ns mide
+solo llamada del motor, no generación, validación, interfaz ni escritura.
+Se exportan raw.csv, summary.csv, metadata.json y performance.png en
+experiments/enterprise_results/. Resumen: mediana, min, max, std, Q1 y Q3.
+Presupuesto preliminar 90 segundos. Un entorno y tamaños finitos no demuestran
+complejidad ni superioridad universal. Prim por componentes tiene sobrecosto
+por reasignar arreglos; ver report/informe_tecnico.md.
 
-Repositorio destino: https://github.com/yrenecorralesg-ux/AudRithm
+## Aislamiento e IA
+venv y subproceso Python -I con entorno reducido, timeout y lista fija de motores.
+No se heredan claves API y no se admite código o comando arbitrario del usuario.
+Esto NO es sandbox de seguridad de SO ni bloqueo físico de red; no ejecutar
+código hostil. El entorno es para código local inspeccionado y datos sintéticos.
 
-Con el código en la raíz, iniciar sesión como propietario en https://share.streamlit.io/, autorizar GitHub y elegir el repositorio, la rama publicada y app.py. En opciones avanzadas elegir Python 3.13 (o 3.11 y validar CI). Solicitar el subdominio audrithm; si no está disponible, probar audrithm-equipo5. requirements.txt y .streamlit/config.toml están incluidos. No hay secretos ni archivos locales obligatorios fuera del repositorio. Las seis vistas y descargas funcionan con rutas ancladas al proyecto.
+La IA asistió implementación, pruebas, documentación y diseño: semáforo AMBAR,
+pendiente de revisión por el equipo. No hay LLM en runtime; generador programático.
+Disponibilidad A-D: el equipo debe confirmar su categoría con la docente,
+porque la guía recibida pide declararla pero no define las equivalencias.
+Logs conservan solicitud, versiones, semillas, hash de fuentes y estado Git dirty.
+La demostración matemática y conclusión crítica siguen siendo responsabilidad humana.
 
-Después de publicar: comprobar URL desde una sesión pública, las seis vistas, ejemplo suma 6, QA y descargas. No se declara URL pública hasta verificarla. La autenticación es del propietario; no introducir credenciales en archivos ni commits. Documentación oficial: https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy y https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies (consultadas 2026-11-05).
+## Demostración y publicación posterior
+`report/demo_5_diapositivas.md` organiza 10 minutos y 5 de preguntas. En Auditoría,
+ejecutar demo rápida Prim/M01, inspeccionar costo 3 frente a 6, rechazo,
+certificado, corrección y segundo ciclo. Abrir logs y matriz. No sustituir demo
+por diapositivas ni afirmar ejecución actual de un archivo archivado.
 
-## Equipo, IA y entrega
+Después de autorización: revisar diff y pruebas, crear commits descriptivos,
+publicar la rama, abrir PR, revisar y fusionar; Streamlit seguirá main/app.py.
+No cambiar configuración del hosting antes de aprobar integración. Las nuevas
+dependencias están declaradas y las rutas se anclan a la raíz. No hay segundo servidor.
 
-docs/team_contributions.md conserva las cinco responsabilidades propuestas, sin atribuir aportes ficticios. El responsable propuesto de algorithms.py es el integrante 1. Los nombres están pendientes. docs/ai_usage.md y docs/user_request.txt registran herramienta, solicitud, verificaciones y descartes. El nivel propuesto de uso tecnológico es Ámbar, sujeto a declaración del equipo. No se implementa agente IA, login ni base de datos.
-
-El PDF de asignación distingue Bitácora 1 (subarreglo) del proyecto integrador del equipo 5 (árbol de expansión mínima). La entrega requiere PDF de 4 a 8 páginas, repositorio o comprimido, declaración tecnológica y presentación. La demostración y conclusión deben ser comprendidas, validadas y defendidas por estudiantes. El borrador no está aprobado ni es definitivo.
-
-La trazabilidad de los ocho requisitos está en docs/matriz_cumplimiento.md y se consulta también desde Reporte. El estado externo verificado, los bloqueos de autenticación y los pasos de publicación están en docs/publication_status.md.
+Pendientes finales: revisión y contribuciones reales, nivel A-D, informe PDF
+<=12 páginas más anexos, video, aprobación del equipo y tags v0.1-parte1/v1.0-final.
+La trazabilidad detallada está en bitacora/matriz_integrador.md.

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#183e34;background:transparent}
+.flow{border:1px solid #d8e7df;border-radius:20px;padding:20px;background:linear-gradient(140deg,#f9fcfa,#eff7f2)}
+.eyebrow{font-size:10px;letter-spacing:1.6px;color:#16815d;font-weight:750;text-transform:uppercase}.intro{margin:6px 0 18px;font-size:14px;color:#587269;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.step{position:relative;text-align:left;appearance:none;background:white;border:1px solid #dce9e2;border-radius:14px;padding:13px 11px;min-height:132px;color:#527165;cursor:pointer;transition:background .35s,border-color .35s,box-shadow .35s,transform .35s}
+.step:focus-visible,.control:focus-visible{outline:3px solid #58c6a1;outline-offset:3px}
+.step .number{display:grid;place-items:center;width:29px;height:29px;background:#edf5f0;border-radius:9px;font-size:12px;font-weight:800;margin-bottom:10px}
+.step strong{display:block;font-size:13px;margin-bottom:5px}.step small{display:block;font-size:11px;line-height:1.5}
+.step.active{background:#064e3b;border-color:#059669;color:white;box-shadow:0 6px 20px #04785724;transform:translateY(-3px)}
+.step.active .number{background:#33d696;color:#033d2d;box-shadow:0 0 0 4px #34d3991c}.step.done{background:#e4f5eb;border-color:#a5d9bd;color:#286c4e}
+.step.done .number{background:#b8e9cd}.track{height:4px;background:#dceae2;border-radius:6px;margin:17px 0 19px;overflow:hidden}.track span{display:block;height:100%;background:linear-gradient(90deg,#059669,#5ee0a5);transition:width .4s;border-radius:6px}
+.detail{border-left:3px solid #059669;background:white;border-radius:0 12px 12px 0;padding:15px 18px;min-height:140px}
+.counter{font-size:10px;letter-spacing:1px;font-weight:750;color:#14835f;text-transform:uppercase}.detail h3{margin:7px 0 8px;font-size:18px;letter-spacing:-.3px}.detail p{font-size:13px;line-height:1.65;margin:0;color:#456359}.detail .example{display:block;font-size:12px;color:#0c7251;background:#eff8f2;border-radius:7px;padding:8px 10px;margin-top:12px}
+.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:17px}.control{border:1px solid #c5ddd0;border-radius:9px;padding:9px 13px;font-size:12px;font-weight:650;cursor:pointer;background:#fff;color:#245e46}.control.primary{background:#059669;color:white;border-color:#059669}.state{font-size:11px;color:#6c8277;margin-left:auto}.note{font-size:11px;line-height:1.55;color:#6c8277;margin:13px 0 0}
+@media(max-width:850px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.step{min-height:106px}}
+@media(max-width:550px){.flow{padding:15px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step{min-height:106px;padding:11px}.step .number{float:left;margin:0 9px 5px 0;width:25px;height:25px}.step strong{padding-top:3px}.step small{clear:both;padding-top:5px}.detail{padding:12px 14px;min-height:150px}.detail h3{font-size:16px}.state{width:100%;margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.step.active{transform:none}}
+</style>
+</head>
+<body>
+<section class="flow" aria-label="Explicación paso a paso del agente de auditoría">
+ <div class="eyebrow">Así funciona AudRithm</div>
+ <p class="intro">De una pregunta a un resultado verificable. Sigue el recorrido o selecciona cualquier etapa.</p>
+ <div class="steps" id="steps" aria-label="Etapas del proceso"></div>
+ <div class="track" aria-hidden="true"><span id="progress"></span></div>
+ <div class="detail" aria-live="polite" aria-atomic="true"><div class="counter" id="counter"></div><h3 id="title"></h3><p id="description"></p><span class="example" id="example"></span></div>
+ <div class="controls"><button class="control primary" id="play" type="button">Pausar</button><button class="control" id="next" type="button">Siguiente →</button><button class="control" id="restart" type="button">Reiniciar</button><span class="state" id="state"></span></div>
+ <p class="note">Recorrido ilustrativo: esta animación no ejecuta algoritmos ni genera evidencias. El agente actual usa un generador programático; la integración con IA es una evolución futura.</p>
+</section>
+<script>
+const stages=[
+ {name:'Datos',short:'Definimos el problema',title:'1. Preparar los datos y la pregunta',description:'Ingresamos el grafo, las conexiones y sus costos. Definimos qué queremos verificar: una red conectada por componente y de costo mínimo.',example:'Ejemplo: un triángulo con costos 1, 2 y 4. El costo mínimo esperado es 3.'},
+ {name:'Proponer',short:'Formulamos una hipótesis',title:'2. Proponer una afirmación verificable',description:'El generador programático propone una hipótesis con identificador, condición y resultado esperado. La afirmación todavía no está demostrada.',example:'Hipótesis de ejemplo: «Esta variante devuelve un bosque válido y óptimo».'},
+ {name:'Ejecutar',short:'Ponemos a prueba el motor',title:'3. Ejecutar el algoritmo en la instancia',description:'El ejecutor corre Prim, Kruskal o un mutante permitido en un proceso separado, con un límite de tiempo. Recoge las aristas seleccionadas, el costo y el tiempo observado.',example:'La variante correcta puede devolver costo 3; el mutante de orden inverso devuelve 6 en este ejemplo.'},
+ {name:'Verificar',short:'Exigimos evidencia',title:'4. Verificar con evaluadores independientes',description:'Los validadores comprueban integridad y optimalidad mediante propiedades, certificados y una referencia NetworkX. La decisión es Aceptado, Rechazado o Sin evidencia suficiente.',example:'Un árbol puede tener estructura válida y aun así costar demasiado: costo 6 frente a la referencia 3.'},
+ {name:'Corregir',short:'Revalidamos si hay rechazo',title:'5. Corregir y repetir cuando corresponde',description:'Si una variante es rechazada, se sustituye por una implementación revisada y se vuelve a verificar. Si pasa, se registra su evidencia. El proceso usa un número declarado de ciclos.',example:'Corrección ilustrativa: descartar M01, ejecutar Kruskal y verificar nuevamente el costo 3.'},
+ {name:'Revisión humana',short:'Interpretamos y decidimos',title:'6. Registrar la evidencia y aplicar juicio humano',description:'Hipótesis, entradas, resultados y certificados forman el registro trazable. El equipo revisa las conclusiones y los límites: un caso aceptado no demuestra corrección universal ni viabilidad empresarial.',example:'La revisión humana queda pendiente hasta que una persona la documente; el agente no la aprueba automáticamente.'}
+];
+const nodes=document.getElementById('steps');
+stages.forEach((s,i)=>{const button=document.createElement('button');button.type='button';button.className='step';button.innerHTML='<span class="number">'+String(i+1).padStart(2,'0')+'</span><strong>'+s.name+'</strong><small>'+s.short+'</small>';button.addEventListener('click',()=>{pause();index=i;paint()});nodes.appendChild(button)});
+let index=0,timer=null,playing=false;
+function paint(){[...nodes.children].forEach((el,i)=>{el.className='step'+(i===index?' active':i<index?' done':'');el.setAttribute('aria-current',i===index?'step':'false')});const s=stages[index];document.getElementById('counter').textContent='Etapa '+(index+1)+' de '+stages.length;document.getElementById('title').textContent=s.title;document.getElementById('description').textContent=s.description;document.getElementById('example').textContent=s.example;document.getElementById('progress').style.width=((index+1)/stages.length*100)+'%';document.getElementById('play').textContent=playing?'Pausar':'Reproducir';document.getElementById('state').textContent=playing?'Avance automático · 6 segundos por etapa':'Pausado · puedes avanzar manualmente'}
+function pause(){playing=false;clearInterval(timer);timer=null;paint()}
+function start(){if(playing)return;playing=true;timer=setInterval(()=>{index=(index+1)%stages.length;paint()},6000);paint()}
+document.getElementById('play').onclick=()=>playing?pause():start();
+document.getElementById('next').onclick=()=>{pause();index=(index+1)%stages.length;paint()};
+document.getElementById('restart').onclick=()=>{index=0;paint()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+paint();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)start();
+</script>
+</body></html>

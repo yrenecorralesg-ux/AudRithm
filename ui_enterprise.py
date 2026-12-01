@@ -1,0 +1,187 @@
+"""Presentación empresarial: las decisiones provienen de servicios verificables."""
+import io
+import json
+from pathlib import Path
+import time
+import matplotlib.pyplot as plt
+import networkx as nx
+import pandas as pd
+import streamlit as st
+from algorithms.graphs import build_graph, components, prim_forest, kruskal, serialize_result, serialize_graph
+from validators.mst import integrity, optimality, original
+from agent.orchestrator import audit, detection_rows
+
+ROOT=Path(__file__).resolve().parent
+
+
+def latest_audit():
+    if 'enterprise_audit' in st.session_state:return st.session_state.enterprise_audit
+    path=ROOT/'logs/latest_audit.json'
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
+
+
+def downloads(report):
+    st.download_button('Descargar evidencia JSON',json.dumps(report,ensure_ascii=False,indent=2),'auditoria.json','application/json')
+    rows=detection_rows(report)
+    st.download_button('Descargar matriz CSV',pd.DataFrame(rows).to_csv(index=False),'detection_matrix.csv','text/csv')
+
+
+def dashboard():
+    st.image(str(ROOT/'assets/audrithm-auditoria-empresarial.png'),width='stretch')
+    st.title('Algorithm Intelligence & Decision Assurance')
+    st.write('Decisiones inteligentes. Resultados verificables.')
+    st.iframe(ROOT/'assets/agent_workflow.html',height='content',alt='Diagrama animado del agente de auditoría')
+    report=latest_audit();network=st.session_state.get('network_analysis')
+    cols=st.columns(4)
+    cols[0].metric('Algoritmos disponibles',4)
+    cols[1].metric('Hipótesis verificadas',len(report['records']) if report else 'Sin ejecuciones')
+    cols[2].metric('Hallazgos rechazados',sum(r['evaluation']['decision']=='Rechazado' for r in report['records']) if report else 'Sin datos')
+    cols[3].metric('Costo de la red analizada',next(iter(network.values()))['result']['cost'] if network else 'Sin análisis')
+    if report:st.caption(f"Evidencia: {report['environment']['date']} · ejecución {report['run_id'][:10]} · revisión humana pendiente")
+    st.subheader('De los datos a una decisión defendible')
+    for col,(title,description,dest) in zip(st.columns(3),[
+        ('Inteligencia financiera','Identifique períodos de mayor beneficio observado. No predice el futuro.','Inteligencia financiera'),
+        ('Infraestructura y redes','Compare el costo mínimo de conectar componentes bajo restricciones explícitas.','Optimización de redes'),
+        ('Auditoría independiente','Ponga a prueba una solución y examine certificados y contraejemplos.','Auditoría algorítmica')]):
+        with col,st.container(border=True):
+            st.subheader(title);st.write(description)
+            st.button('Explorar',key=dest,on_click=lambda d=dest:st.session_state.update(enterprise_navigation=d))
+    st.info('Prototipo empresarial académico. Optimalidad matemática, factibilidad operativa y conveniencia empresarial se evalúan por separado. No es un producto certificado.')
+
+
+def read_network(frame, n=None):
+    if len(frame)>10000:raise ValueError('Máximo 10000 aristas')
+    if not {'origen','destino','costo'}.issubset(frame.columns):raise ValueError('El CSV debe contener origen,destino,costo')
+    if frame[['origen','destino','costo']].isna().any().any():raise ValueError('No se admiten valores vacíos')
+    labels=list(dict.fromkeys(frame.origen.astype(str).tolist()+frame.destino.astype(str).tolist()))
+    if len(labels)>300:raise ValueError('Máximo 300 nodos')
+    mapping={name:i for i,name in enumerate(labels)}
+    g=build_graph(max(len(labels),int(n or 0)),[(mapping[str(row.origen)],mapping[str(row.destino)],float(row.costo)) for row in frame.itertuples()])
+    labels += [f'Aislado {i}' for i in range(len(labels),g.n_vertices)]
+    return g,labels
+
+
+def network_page():
+    st.title('Optimización de infraestructura y redes')
+    st.write('Entrada: ubicaciones, conexiones candidatas y costos. Salida: bosque de costo mínimo por componente; no calcula rutas más cortas.')
+    source=st.radio('Fuente',['Demostración Ciudad Guayana','Editar conexiones','Cargar CSV'],horizontal=True)
+    default=pd.read_csv(ROOT/'data/red_municipal.csv')
+    st.caption('Ciudad Guayana: datos de la Bitácora 2 preservados; escenario académico ilustrativo, costos no verificados como cotizaciones reales. Unidad: miles de USD en esta demostración.')
+    n=None
+    if source=='Editar conexiones':
+        default=st.data_editor(default,num_rows='dynamic',key='graph_editor',width='stretch')
+        n=st.number_input('Cantidad total de nodos (incluye aislados)',min_value=0,max_value=300,value=12)
+    elif source=='Cargar CSV':
+        file=st.file_uploader('CSV: origen,destino,costo',type='csv')
+        if file is None:return
+        if file.size>2_000_000:st.error('Máximo 2 MB');return
+        try:default=pd.read_csv(file)
+        except (ValueError,UnicodeError) as exc:st.error(str(exc));return
+        n=st.number_input('Total de nodos; 0 para inferir',0,300,0)
+    try:g,names=read_network(default,n)
+    except (ValueError,TypeError,KeyError) as exc:st.error(str(exc));return
+    st.dataframe(default,hide_index=True,width='stretch')
+    selected=st.selectbox('Motor',['Ambos','Prim','Kruskal'])
+    if st.button('Comparar alternativas',type='primary'):
+        results={}
+        for name,fn in [('Prim',prim_forest),('Kruskal',kruskal)]:
+            if selected not in ('Ambos',name):continue
+            started=time.perf_counter_ns();r=fn(g);elapsed=time.perf_counter_ns()-started
+            results[name]=dict(result=serialize_result(r),elapsed_ns=elapsed,integrity=integrity(g,r),optimality=optimality(g,r))
+        st.session_state.network_analysis=results
+        st.session_state.network_input=serialize_graph(g)
+    results=st.session_state.get('network_analysis')
+    if results:
+        if st.session_state.get('network_input')!=serialize_graph(g):st.warning('La entrada cambió. Reejecute para actualizar los resultados.');return
+        h=original(g);pos=nx.spring_layout(h,seed=20261201)
+        for name,data in results.items():
+            st.subheader(name)
+            r=data['result'];cols=st.columns(3)
+            cols[0].metric('Costo seleccionado',r['cost']);cols[1].metric('Componentes',len(components(g)));cols[2].metric('Tiempo individual (ms)',f"{data['elapsed_ns']/1e6:.4f}")
+            chosen={(min(u,v),max(u,v)) for u,v,w in r['edges']}
+            st.dataframe(pd.DataFrame([dict(origen=names[u],destino=names[v],costo=w,estado='Seleccionada' if (min(u,v),max(u,v)) in chosen else 'Descartada') for w,u,v in g.aristas()]),hide_index=True)
+            fig,axes=plt.subplots(1,2,figsize=(12,4))
+            for ax,title in zip(axes,['Red original','Bosque seleccionado']):
+                nx.draw_networkx_nodes(h,pos,ax=ax,node_color='#a7f3d0',node_size=350)
+                nx.draw_networkx_labels(h,pos,ax=ax,font_size=8)
+                nx.draw_networkx_edges(h,pos,ax=ax,edge_color='#b4c8c0',alpha=.5)
+                if title.startswith('Bosque'):nx.draw_networkx_edges(h,pos,ax=ax,edgelist=list(chosen),edge_color='#059669',width=3)
+                ax.set_title(title);ax.axis('off')
+            st.pyplot(fig);plt.close(fig)
+            st.json(dict(integrity=data['integrity'],optimality=data['optimality']))
+            total=sum(w for w,_,_ in g.aristas())
+            st.write(f"Diferencia respecto de construir todas las conexiones candidatas: {total-r['cost']:g}. Esta base de comparación no representa un ahorro realizado ni una solución operativa equivalente.")
+        st.download_button('Descargar comparación',json.dumps(results,ensure_ascii=False,indent=2),'network_analysis.json','application/json')
+    st.warning('Un bosque no conecta componentes sin aristas entre ellos. Minimizar costo no garantiza redundancia, capacidad eléctrica, permisos, continuidad ni tolerancia a fallos. Se requiere evaluación profesional.')
+
+
+def audit_page():
+    st.title('Agente de auditoría algorítmica')
+    st.write('Proponer → Ejecutar → Verificar → Corregir. Generador programático, ejecutor fijo y evaluación determinista independiente. Sin API de IA en ejecución.')
+    mode=st.radio('Alcance',['Demo rápida: correcto y mutante','Banco completo: seis mutantes'],horizontal=True)
+    st.caption('La demo usa un triángulo verificable manualmente: costos 1, 2 y 4; óptimo 3. Los mutantes son errores reales de lógica sembrados y se identifican como tales.')
+    if st.button('Ejecutar auditoría',type='primary'):
+        from agent.orchestrator import cases
+        bar=st.progress(0.0)
+        with st.spinner('Ejecutando hipótesis en subprocesos revisados…'):
+            report=audit(variants=['Prim','M01'] if mode.startswith('Demo') else None,
+                         graphs={'triangulo':cases()['triangulo']} if mode.startswith('Demo') else None,
+                         cycles=2,progress=bar.progress)
+        st.session_state.enterprise_audit=report
+    report=latest_audit()
+    if not report:st.info('Sin evidencia todavía. Ejecute una auditoría.');return
+    st.dataframe(pd.DataFrame(detection_rows(report)),hide_index=True,width='stretch')
+    with st.expander('Hipótesis, resultados, certificados y correcciones',expanded=True):
+        index=st.selectbox('Registro',range(len(report['records'])),format_func=lambda i:report['records'][i]['hypothesis']['id'])
+        st.json(report['records'][index])
+    st.caption(report['stop'])
+    st.caption('VP/FN se refieren a detección de la variante sembrada por caso: un mutante puede sobrevivir si la entrada no activa su defecto. VN/FP corresponden a originales. Una aceptación se limita a la instancia.')
+    downloads(report)
+    st.selectbox('Juicio humano',['Pendiente de revisión','Revisado: acepto el alcance de la evidencia','Revisado: solicito más evidencia'],key='human_judgment')
+    justification=st.text_area('Justificación humana (no se completa automáticamente)')
+    st.download_button('Descargar revisión humana',json.dumps(dict(run_id=report['run_id'],judgment=st.session_state.human_judgment,justification=justification),ensure_ascii=False),'human_review.json','application/json')
+    st.warning('La venv y los subprocesos reducen interferencias; no son un sandbox de seguridad del sistema operativo. No se ejecuta código ingresado ni generado por el usuario. La decisión académica final corresponde al equipo.')
+
+
+def performance_page():
+    st.title('Laboratorio de rendimiento')
+    domain=st.radio('Dominio',['Redes','Secuencias'],horizontal=True)
+    if domain=='Secuencias':
+        from legacy_views import render
+        render(st.selectbox('Vista',['Experimentos','Resultados']));return
+    from experiments.enterprise import benchmark,aggregate
+    st.write('Familias aleatoria, cadena estructurada y densa adversa con empates. Cinco tamaños duplicados, cinco repeticiones y orden alternado. La banda intercuartílica y la desviación describen dispersión.')
+    if st.button('Medir Prim y Kruskal',type='primary'):
+        try:
+            with st.spinner('Midiendo llamadas; validación fuera del cronometraje…'):rows,meta=benchmark()
+            st.session_state.graph_performance=(rows,meta)
+        except (ValueError,TimeoutError,AssertionError) as exc:st.error(str(exc))
+    data=st.session_state.get('graph_performance')
+    directory=ROOT/'experiments/enterprise_results'
+    if data:frame=pd.DataFrame(data[0]);meta=data[1]
+    elif (directory/'raw.csv').exists():frame=pd.read_csv(directory/'raw.csv');meta=json.loads((directory/'metadata.json').read_text())
+    else:st.info('Sin mediciones de redes. Ejecuta el comando único o usa el botón.');return
+    st.dataframe(aggregate(frame),hide_index=True,width='stretch')
+    family=st.selectbox('Familia',['aleatoria','estructurada','adversa'])
+    table=aggregate(frame);part=table[table.family==family]
+    st.line_chart(part.pivot(index='vertices',columns='algorithm',values='median_ns'))
+    st.caption('Eje vertical en nanosegundos. Prim usa heap; Kruskal ordena aristas. La densidad E y V influyen; medir no demuestra una cota.')
+    st.download_button('Descargar tiempos crudos',frame.to_csv(index=False),'mst_raw.csv','text/csv')
+    st.download_button('Descargar entorno y configuración',json.dumps(meta,ensure_ascii=False,indent=2),'mst_metadata.json','application/json')
+
+
+def reports_page():
+    st.title('Reportes y certificados')
+    report=latest_audit()
+    if report:
+        downloads(report)
+        st.code(json.dumps(report,ensure_ascii=False),language='json')
+    for directory in ['logs','experiments/enterprise_results','bitacora','report']:
+        with st.expander(directory):
+            folder=ROOT/directory
+            for p in sorted(folder.glob('*')):
+                if p.is_file() and p.suffix in ('.csv','.json','.jsonl','.md','.pdf','.png'):
+                    st.download_button(p.name,p.read_bytes(),p.name,key=str(p))
+    if st.checkbox('Consultar reporte académico original de secuencias'):
+        from legacy_views import render
+        render('Reporte')

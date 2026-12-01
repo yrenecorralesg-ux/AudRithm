@@ -1,0 +1,35 @@
+{
+  "python": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+  "os": "Windows-11-10.0.26200-SP0",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "dependencies": {
+    "networkx": "3.4.2",
+    "pytest": "9.2.0",
+    "hypothesis": "6.131.9",
+    "pandas": "3.1.1",
+    "streamlit": "1.67.0"
+  },
+  "commit": "f4a21cf37dbf1a2dfdd0f4c3fd72b3516c9775bc",
+  "dirty": true,
+  "source_sha256": "2fbfa314a2f85fe2b0c27a68375b217206abc903c1bd95fb13356e011cafe8d0",
+  "isolation": "venv + subproceso -I con entorno reducido; sin sandbox de SO ni bloqueo físico de red",
+  "date": "2026-12-01T14:10:41.435918+00:00",
+  "seed": 20261201,
+  "sizes": [
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "repetitions": 5,
+  "families": [
+    "aleatoria",
+    "estructurada",
+    "adversa"
+  ],
+  "warmup": "una llamada por motor",
+  "order": "alternado",
+  "measurement": "solo llamada; no generación ni validadores",
+  "limits": "preliminar de un entorno; n<=128; no demuestra complejidad asintótica"
+}
