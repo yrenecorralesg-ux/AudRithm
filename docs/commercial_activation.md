@@ -63,3 +63,17 @@ de seguridad. No introducir datos confidenciales en el laboratorio público.
 
 Referencias de implementación: https://docs.streamlit.io/develop/api-reference/user/st.login
 y https://www.psycopg.org/psycopg3/docs/basic/params.html
+
+## Acceso para la presentación
+
+La entrada pública muestra un formulario de demostración. Cuenta:
+`analista@jecanira.example`, contraseña pública `AudRithm2026!`.
+JECANIRA C.A. se utiliza como empresa de referencia del escenario; no se afirma
+que sea una cuenta oficial, cliente o patrocinador. El dominio .example no envía
+correo. No reutilizar estas credenciales en servicios reales.
+
+Tras ingresar se carga el proyecto Ciudad Guayana y se calculan de nuevo las
+mediciones: 12 instalaciones, 22 conexiones, presupuesto de cobertura 118,
+óptimo 92 y reducción potencial 26 (22,03 %), en miles USD estimados. No se usa
+la base privada ni se llama al proveedor de identidad. Logout elimina el estado
+de sesión. Es una navegación demostrativa; el acceso real sigue requiriendo OIDC.

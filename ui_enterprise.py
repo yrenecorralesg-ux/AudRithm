@@ -104,7 +104,7 @@ def network_page():
         for name,data in results.items():
             st.subheader(name)
             r=data['result'];cols=st.columns(3)
-            cols[0].metric('Costo seleccionado',r['cost']);cols[1].metric('Componentes',len(components(g)));cols[2].metric('Tiempo individual (ms)',f"{data['elapsed_ns']/1e6:.4f}")
+            cols[0].metric('Costo seleccionado',r['cost']);cols[1].metric('Componentes',len(components(g)));cols[2].metric('Tiempo observado (ms)',f"{data['elapsed_ns']/1e6:.4f}")
             chosen={(min(u,v),max(u,v)) for u,v,w in r['edges']}
             st.dataframe(pd.DataFrame([dict(origen=names[u],destino=names[v],costo=w,estado='Seleccionada' if (min(u,v),max(u,v)) in chosen else 'Descartada') for w,u,v in g.aristas()]),hide_index=True)
             fig,axes=plt.subplots(1,2,figsize=(12,4))

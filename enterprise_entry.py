@@ -14,6 +14,11 @@ MENU=['Centro de decisiones','Inteligencia financiera','Optimización de redes',
 def main():
     st.set_page_config(page_title='AudRithm Enterprise',page_icon='◈',layout='wide')
     st.html('<style>.aud-label{letter-spacing:2px;font-size:11px;color:#059669}h1{letter-spacing:-1px}</style>')
+    from commercial.ui import ready
+    if not ready():
+        from commercial.demo_access import demo_gate, demo_sidebar
+        demo_gate()
+        demo_sidebar()
     st.sidebar.title('◈ AudRithm')
     st.sidebar.caption('ALGORITHM INTELLIGENCE\n& DECISION ASSURANCE')
     from commercial.ui import sidebar_access, commercial_page

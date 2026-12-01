@@ -104,7 +104,7 @@ def commercial_page():
 
 
 def demo_workspace():
-    st.info('Demostración comercial sin login. Los roles son una simulación; no conceden acceso a empresas reales. La información se pierde al cerrar o reiniciar la sesión.')
+    st.info('Espacio empresarial de demostración. Los roles son una simulación; no conceden acceso a empresas reales. La información se pierde al cerrar o reiniciar la sesión.')
     role = st.selectbox('Explorar rol de demostración', ROLES)
     st.write({'Administrador': 'Gestiona integrantes y proyectos. Puede revisar evidencia de otro autor.', 'Analista': 'Prepara casos y guarda versiones de resultados.', 'Revisor': 'Examina evidencia y registra decisiones justificadas.', 'Lector': 'Consulta proyectos, resultados y revisiones.'}[role])
     projects = st.session_state.setdefault('demo_projects', ['Evaluación de red de ejemplo'])
