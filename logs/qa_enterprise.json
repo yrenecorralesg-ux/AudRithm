@@ -10,14 +10,14 @@
       "pandas": "3.1.1",
       "streamlit": "1.67.0"
     },
-    "commit": "f4a21cf37dbf1a2dfdd0f4c3fd72b3516c9775bc",
+    "commit": "a90cb7c2256c26eb9ca7f59501103cefe6ade6de",
     "dirty": true,
-    "source_sha256": "2fbfa314a2f85fe2b0c27a68375b217206abc903c1bd95fb13356e011cafe8d0",
+    "source_sha256": "de4b23e285d29ea59407110d75ddb70197172e562cd5b9a97e000b9207180448",
     "isolation": "venv + subproceso -I con entorno reducido; sin sandbox de SO ni bloqueo físico de red",
-    "date": "2026-12-01T14:10:23.743993+00:00"
+    "date": "2026-12-01T15:49:29.640027+00:00"
   },
   "exit_code": 0,
-  "tests": 106,
+  "tests": 113,
   "failures": 0,
   "errors": 0,
   "skipped": 0

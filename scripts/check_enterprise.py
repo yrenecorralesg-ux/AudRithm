@@ -1,4 +1,4 @@
-"""AppTest de ocho módulos, flujos originales y auditoría real de demo."""
+"""AppTest de nueve módulos, flujos originales y auditoría real de demo."""
 from pathlib import Path
 import json
 from datetime import datetime, timezone
@@ -7,11 +7,20 @@ from streamlit.testing.v1 import AppTest
 ROOT=Path(__file__).resolve().parents[1]
 app=AppTest.from_file(str(ROOT/'app.py'),default_timeout=90).run()
 assert not app.exception,app.exception
-views=['Centro de decisiones','Inteligencia financiera','Optimización de redes','Auditoría algorítmica','Laboratorio de rendimiento','Reportes','Trazabilidad','Acerca de AudRithm']
+views=['Centro de decisiones','Inteligencia financiera','Optimización de redes','Auditoría algorítmica','Laboratorio de rendimiento','Reportes','Trazabilidad','Acerca de AudRithm','Empresa y planes']
 checked=[]
 for view in views:
     app.sidebar.radio[0].set_value(view).run()
     assert not app.exception,(view,app.exception)
+    if view=='Empresa y planes':
+        assert any('Demostración comercial sin login' in item.value for item in app.info)
+        next(s for s in app.selectbox if s.label=='Explorar rol de demostración').set_value('Lector').run()
+        assert not any(b.label=='Crear proyecto demo' for b in app.button)
+        next(s for s in app.selectbox if s.label=='Explorar rol de demostración').set_value('Analista').run()
+        next(t for t in app.text_input if t.label=='Nombre del proyecto demo').set_value('Proyecto QA comercial')
+        next(b for b in app.button if b.label=='Crear proyecto demo').click().run()
+        assert 'Proyecto QA comercial' in app.session_state['demo_projects']
+        assert not app.exception,app.exception
     if view=='Inteligencia financiera':
         next(b for b in app.button if b.label=='Ejecutar análisis').click().run()
         assert not app.exception,app.exception

@@ -1,5 +1,5 @@
 {
-  "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+  "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
   "cycle": 1,
   "hypothesis": {
     "id": "C1-triangulo-M01",
@@ -48,8 +48,8 @@
       ],
       "cost": 6.0
     },
-    "elapsed_ns": 27100,
-    "process_elapsed_ns": 137170400
+    "elapsed_ns": 23900,
+    "process_elapsed_ns": 128120100
   },
   "evaluation": {
     "decision": "Rechazado",
@@ -119,8 +119,8 @@
         ],
         "cost": 3.0
       },
-      "elapsed_ns": 32400,
-      "process_elapsed_ns": 125908400
+      "elapsed_ns": 22800,
+      "process_elapsed_ns": 130144100
     },
     "evaluation": {
       "decision": "Aceptado",
@@ -165,5 +165,5 @@
   "classification": "VP",
   "mutation": "Kruskal orden descendente",
   "human_review": "Pendiente",
-  "date": "2026-12-01T14:10:24.261632+00:00"
+  "date": "2026-12-01T15:49:30.172970+00:00"
 }

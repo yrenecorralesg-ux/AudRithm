@@ -1,8 +1,8 @@
 {
-  "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+  "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
   "records": [
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-triangulo-Prim",
@@ -51,8 +51,8 @@
           ],
           "cost": 3.0
         },
-        "elapsed_ns": 35200,
-        "process_elapsed_ns": 126138800
+        "elapsed_ns": 32500,
+        "process_elapsed_ns": 136539100
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -97,10 +97,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:23.872019+00:00"
+      "date": "2026-12-01T15:49:29.779019+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-triangulo-Kruskal",
@@ -149,8 +149,8 @@
           ],
           "cost": 3.0
         },
-        "elapsed_ns": 23400,
-        "process_elapsed_ns": 125461200
+        "elapsed_ns": 30900,
+        "process_elapsed_ns": 134670200
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -195,10 +195,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:23.997850+00:00"
+      "date": "2026-12-01T15:49:29.914024+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-triangulo-M01",
@@ -247,8 +247,8 @@
           ],
           "cost": 6.0
         },
-        "elapsed_ns": 27100,
-        "process_elapsed_ns": 137170400
+        "elapsed_ns": 23900,
+        "process_elapsed_ns": 128120100
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -318,8 +318,8 @@
             ],
             "cost": 3.0
           },
-          "elapsed_ns": 32400,
-          "process_elapsed_ns": 125908400
+          "elapsed_ns": 22800,
+          "process_elapsed_ns": 130144100
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -364,10 +364,10 @@
       "classification": "VP",
       "mutation": "Kruskal orden descendente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:24.261632+00:00"
+      "date": "2026-12-01T15:49:30.172970+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-triangulo-M02",
@@ -421,8 +421,8 @@
           ],
           "cost": 7.0
         },
-        "elapsed_ns": 28500,
-        "process_elapsed_ns": 125368100
+        "elapsed_ns": 18300,
+        "process_elapsed_ns": 129962000
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -479,8 +479,8 @@
             ],
             "cost": 3.0
           },
-          "elapsed_ns": 23700,
-          "process_elapsed_ns": 146805700
+          "elapsed_ns": 24900,
+          "process_elapsed_ns": 134160900
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -525,10 +525,10 @@
       "classification": "VP",
       "mutation": "Kruskal omite control de ciclos",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:24.534274+00:00"
+      "date": "2026-12-01T15:49:30.437680+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-triangulo-M03",
@@ -572,8 +572,8 @@
           ],
           "cost": 1.0
         },
-        "elapsed_ns": 16300,
-        "process_elapsed_ns": 121543300
+        "elapsed_ns": 21800,
+        "process_elapsed_ns": 154397400
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -630,8 +630,8 @@
             ],
             "cost": 3.0
           },
-          "elapsed_ns": 36700,
-          "process_elapsed_ns": 134541900
+          "elapsed_ns": 35700,
+          "process_elapsed_ns": 152414600
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -676,10 +676,10 @@
       "classification": "VP",
       "mutation": "Prim termina prematuramente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:24.790899+00:00"
+      "date": "2026-12-01T15:49:30.744961+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-triangulo-M04",
@@ -728,8 +728,8 @@
           ],
           "cost": 3.0
         },
-        "elapsed_ns": 24500,
-        "process_elapsed_ns": 120614000
+        "elapsed_ns": 33300,
+        "process_elapsed_ns": 130463200
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -774,10 +774,10 @@
       "classification": "FN",
       "mutation": "Kruskal descarta peso cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:24.911928+00:00"
+      "date": "2026-12-01T15:49:30.875752+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-triangulo-M05",
@@ -826,8 +826,8 @@
           ],
           "cost": 3.0
         },
-        "elapsed_ns": 32300,
-        "process_elapsed_ns": 124868500
+        "elapsed_ns": 23200,
+        "process_elapsed_ns": 122755800
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -872,10 +872,10 @@
       "classification": "FN",
       "mutation": "Kruskal omite última arista ordenada",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:25.037148+00:00"
+      "date": "2026-12-01T15:49:30.999269+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-triangulo-M06",
@@ -919,8 +919,8 @@
           ],
           "cost": 2.0
         },
-        "elapsed_ns": 14600,
-        "process_elapsed_ns": 124980300
+        "elapsed_ns": 14800,
+        "process_elapsed_ns": 124437900
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -977,8 +977,8 @@
             ],
             "cost": 3.0
           },
-          "elapsed_ns": 95900,
-          "process_elapsed_ns": 137428300
+          "elapsed_ns": 32600,
+          "process_elapsed_ns": 123709000
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -1023,10 +1023,10 @@
       "classification": "VP",
       "mutation": "Prim excluye vecino con índice cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:25.300007+00:00"
+      "date": "2026-12-01T15:49:31.247986+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-peso_cero-Prim",
@@ -1075,8 +1075,8 @@
           ],
           "cost": 1.0
         },
-        "elapsed_ns": 43500,
-        "process_elapsed_ns": 127529500
+        "elapsed_ns": 29300,
+        "process_elapsed_ns": 123043400
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -1121,10 +1121,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:25.427874+00:00"
+      "date": "2026-12-01T15:49:31.371490+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-peso_cero-Kruskal",
@@ -1173,8 +1173,8 @@
           ],
           "cost": 1.0
         },
-        "elapsed_ns": 32500,
-        "process_elapsed_ns": 114708800
+        "elapsed_ns": 22300,
+        "process_elapsed_ns": 118203000
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -1219,10 +1219,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:25.542915+00:00"
+      "date": "2026-12-01T15:49:31.490064+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-peso_cero-M01",
@@ -1271,8 +1271,8 @@
           ],
           "cost": 5.0
         },
-        "elapsed_ns": 22600,
-        "process_elapsed_ns": 125240100
+        "elapsed_ns": 24000,
+        "process_elapsed_ns": 117651700
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -1342,8 +1342,8 @@
             ],
             "cost": 1.0
           },
-          "elapsed_ns": 22700,
-          "process_elapsed_ns": 113420500
+          "elapsed_ns": 37900,
+          "process_elapsed_ns": 117705600
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -1388,10 +1388,10 @@
       "classification": "VP",
       "mutation": "Kruskal orden descendente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:25.782317+00:00"
+      "date": "2026-12-01T15:49:31.726057+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-peso_cero-M02",
@@ -1445,8 +1445,8 @@
           ],
           "cost": 5.0
         },
-        "elapsed_ns": 16200,
-        "process_elapsed_ns": 113938700
+        "elapsed_ns": 18400,
+        "process_elapsed_ns": 121454400
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -1503,8 +1503,8 @@
             ],
             "cost": 1.0
           },
-          "elapsed_ns": 24500,
-          "process_elapsed_ns": 126932900
+          "elapsed_ns": 24200,
+          "process_elapsed_ns": 124585000
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -1549,10 +1549,10 @@
       "classification": "VP",
       "mutation": "Kruskal omite control de ciclos",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:26.023764+00:00"
+      "date": "2026-12-01T15:49:31.974702+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-peso_cero-M03",
@@ -1596,8 +1596,8 @@
           ],
           "cost": 0.0
         },
-        "elapsed_ns": 15100,
-        "process_elapsed_ns": 125950600
+        "elapsed_ns": 14900,
+        "process_elapsed_ns": 126654400
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -1654,8 +1654,8 @@
             ],
             "cost": 1.0
           },
-          "elapsed_ns": 43900,
-          "process_elapsed_ns": 140649900
+          "elapsed_ns": 82000,
+          "process_elapsed_ns": 127435600
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -1700,10 +1700,10 @@
       "classification": "VP",
       "mutation": "Prim termina prematuramente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:26.291518+00:00"
+      "date": "2026-12-01T15:49:32.229287+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-peso_cero-M04",
@@ -1752,8 +1752,8 @@
           ],
           "cost": 5.0
         },
-        "elapsed_ns": 32600,
-        "process_elapsed_ns": 131165700
+        "elapsed_ns": 22200,
+        "process_elapsed_ns": 128229500
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -1823,8 +1823,8 @@
             ],
             "cost": 1.0
           },
-          "elapsed_ns": 23900,
-          "process_elapsed_ns": 120905300
+          "elapsed_ns": 24300,
+          "process_elapsed_ns": 126474700
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -1869,10 +1869,10 @@
       "classification": "VP",
       "mutation": "Kruskal descarta peso cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:26.544345+00:00"
+      "date": "2026-12-01T15:49:32.484704+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-peso_cero-M05",
@@ -1921,8 +1921,8 @@
           ],
           "cost": 1.0
         },
-        "elapsed_ns": 24300,
-        "process_elapsed_ns": 121171300
+        "elapsed_ns": 35200,
+        "process_elapsed_ns": 125643500
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -1967,10 +1967,10 @@
       "classification": "FN",
       "mutation": "Kruskal omite última arista ordenada",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:26.665843+00:00"
+      "date": "2026-12-01T15:49:32.610670+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-peso_cero-M06",
@@ -2014,8 +2014,8 @@
           ],
           "cost": 1.0
         },
-        "elapsed_ns": 13800,
-        "process_elapsed_ns": 123720800
+        "elapsed_ns": 18600,
+        "process_elapsed_ns": 125457900
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -2072,8 +2072,8 @@
             ],
             "cost": 1.0
           },
-          "elapsed_ns": 40600,
-          "process_elapsed_ns": 123476200
+          "elapsed_ns": 33500,
+          "process_elapsed_ns": 128624800
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -2118,10 +2118,10 @@
       "classification": "VP",
       "mutation": "Prim excluye vecino con índice cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:26.913554+00:00"
+      "date": "2026-12-01T15:49:32.865292+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-puente-Prim",
@@ -2180,8 +2180,8 @@
           ],
           "cost": 13.0
         },
-        "elapsed_ns": 55000,
-        "process_elapsed_ns": 126339100
+        "elapsed_ns": 34000,
+        "process_elapsed_ns": 135320000
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -2226,10 +2226,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:27.040264+00:00"
+      "date": "2026-12-01T15:49:33.000978+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-puente-Kruskal",
@@ -2288,8 +2288,8 @@
           ],
           "cost": 13.0
         },
-        "elapsed_ns": 25400,
-        "process_elapsed_ns": 128223300
+        "elapsed_ns": 32100,
+        "process_elapsed_ns": 121740800
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -2334,10 +2334,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:27.168838+00:00"
+      "date": "2026-12-01T15:49:33.123087+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-puente-M01",
@@ -2396,8 +2396,8 @@
           ],
           "cost": 15.0
         },
-        "elapsed_ns": 25800,
-        "process_elapsed_ns": 122951300
+        "elapsed_ns": 24500,
+        "process_elapsed_ns": 116899200
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -2472,8 +2472,8 @@
             ],
             "cost": 13.0
           },
-          "elapsed_ns": 27500,
-          "process_elapsed_ns": 115352000
+          "elapsed_ns": 23100,
+          "process_elapsed_ns": 114057200
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -2518,10 +2518,10 @@
       "classification": "VP",
       "mutation": "Kruskal orden descendente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:27.407945+00:00"
+      "date": "2026-12-01T15:49:33.354720+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-puente-M02",
@@ -2585,8 +2585,8 @@
           ],
           "cost": 16.0
         },
-        "elapsed_ns": 20100,
-        "process_elapsed_ns": 115534600
+        "elapsed_ns": 19600,
+        "process_elapsed_ns": 130029200
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -2648,8 +2648,8 @@
             ],
             "cost": 13.0
           },
-          "elapsed_ns": 23800,
-          "process_elapsed_ns": 123267100
+          "elapsed_ns": 26700,
+          "process_elapsed_ns": 115990100
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -2694,10 +2694,10 @@
       "classification": "VP",
       "mutation": "Kruskal omite control de ciclos",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:27.647294+00:00"
+      "date": "2026-12-01T15:49:33.601240+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-puente-M03",
@@ -2751,8 +2751,8 @@
           ],
           "cost": 3.0
         },
-        "elapsed_ns": 21300,
-        "process_elapsed_ns": 120655400
+        "elapsed_ns": 17200,
+        "process_elapsed_ns": 116279800
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -2814,8 +2814,8 @@
             ],
             "cost": 13.0
           },
-          "elapsed_ns": 30000,
-          "process_elapsed_ns": 112047600
+          "elapsed_ns": 31000,
+          "process_elapsed_ns": 127044000
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -2860,10 +2860,10 @@
       "classification": "VP",
       "mutation": "Prim termina prematuramente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:27.880493+00:00"
+      "date": "2026-12-01T15:49:33.845202+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-puente-M04",
@@ -2922,8 +2922,8 @@
           ],
           "cost": 13.0
         },
-        "elapsed_ns": 46800,
-        "process_elapsed_ns": 134844600
+        "elapsed_ns": 23700,
+        "process_elapsed_ns": 116867800
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -2968,10 +2968,10 @@
       "classification": "FN",
       "mutation": "Kruskal descarta peso cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:28.015683+00:00"
+      "date": "2026-12-01T15:49:33.962473+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-puente-M05",
@@ -3025,8 +3025,8 @@
           ],
           "cost": 3.0
         },
-        "elapsed_ns": 29300,
-        "process_elapsed_ns": 129851700
+        "elapsed_ns": 23900,
+        "process_elapsed_ns": 121838300
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -3088,8 +3088,8 @@
             ],
             "cost": 13.0
           },
-          "elapsed_ns": 25700,
-          "process_elapsed_ns": 121432600
+          "elapsed_ns": 25800,
+          "process_elapsed_ns": 126660600
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -3134,10 +3134,10 @@
       "classification": "VP",
       "mutation": "Kruskal omite última arista ordenada",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:28.267463+00:00"
+      "date": "2026-12-01T15:49:34.211454+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-puente-M06",
@@ -3191,8 +3191,8 @@
           ],
           "cost": 12.0
         },
-        "elapsed_ns": 20600,
-        "process_elapsed_ns": 130228900
+        "elapsed_ns": 19400,
+        "process_elapsed_ns": 112832500
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -3254,8 +3254,8 @@
             ],
             "cost": 13.0
           },
-          "elapsed_ns": 49800,
-          "process_elapsed_ns": 129002100
+          "elapsed_ns": 34900,
+          "process_elapsed_ns": 112742200
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -3300,10 +3300,10 @@
       "classification": "VP",
       "mutation": "Prim excluye vecino con índice cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:28.527197+00:00"
+      "date": "2026-12-01T15:49:34.437506+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-desconectado-Prim",
@@ -3347,8 +3347,8 @@
           ],
           "cost": 4.0
         },
-        "elapsed_ns": 46300,
-        "process_elapsed_ns": 126680500
+        "elapsed_ns": 63100,
+        "process_elapsed_ns": 112501900
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -3393,10 +3393,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:28.654480+00:00"
+      "date": "2026-12-01T15:49:34.550499+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-desconectado-Kruskal",
@@ -3440,8 +3440,8 @@
           ],
           "cost": 4.0
         },
-        "elapsed_ns": 26000,
-        "process_elapsed_ns": 118608100
+        "elapsed_ns": 37500,
+        "process_elapsed_ns": 125923500
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -3486,10 +3486,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:28.773364+00:00"
+      "date": "2026-12-01T15:49:34.676697+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-desconectado-M01",
@@ -3533,8 +3533,8 @@
           ],
           "cost": 4.0
         },
-        "elapsed_ns": 20900,
-        "process_elapsed_ns": 127002100
+        "elapsed_ns": 23600,
+        "process_elapsed_ns": 133976700
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -3579,10 +3579,10 @@
       "classification": "FN",
       "mutation": "Kruskal orden descendente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:28.900636+00:00"
+      "date": "2026-12-01T15:49:34.810919+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-desconectado-M02",
@@ -3626,8 +3626,8 @@
           ],
           "cost": 4.0
         },
-        "elapsed_ns": 17600,
-        "process_elapsed_ns": 130071800
+        "elapsed_ns": 23000,
+        "process_elapsed_ns": 122278300
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -3672,10 +3672,10 @@
       "classification": "FN",
       "mutation": "Kruskal omite control de ciclos",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:29.030943+00:00"
+      "date": "2026-12-01T15:49:34.933438+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-desconectado-M03",
@@ -3719,8 +3719,8 @@
           ],
           "cost": 4.0
         },
-        "elapsed_ns": 16700,
-        "process_elapsed_ns": 125193900
+        "elapsed_ns": 29400,
+        "process_elapsed_ns": 129205900
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -3765,10 +3765,10 @@
       "classification": "FN",
       "mutation": "Prim termina prematuramente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:29.156403+00:00"
+      "date": "2026-12-01T15:49:35.062931+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-desconectado-M04",
@@ -3812,8 +3812,8 @@
           ],
           "cost": 4.0
         },
-        "elapsed_ns": 26700,
-        "process_elapsed_ns": 126248500
+        "elapsed_ns": 22800,
+        "process_elapsed_ns": 125516400
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -3858,10 +3858,10 @@
       "classification": "FN",
       "mutation": "Kruskal descarta peso cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:29.282893+00:00"
+      "date": "2026-12-01T15:49:35.188710+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-desconectado-M05",
@@ -3900,8 +3900,8 @@
           ],
           "cost": 2.0
         },
-        "elapsed_ns": 27600,
-        "process_elapsed_ns": 120525400
+        "elapsed_ns": 27900,
+        "process_elapsed_ns": 120710600
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -3958,8 +3958,8 @@
             ],
             "cost": 4.0
           },
-          "elapsed_ns": 22100,
-          "process_elapsed_ns": 119573900
+          "elapsed_ns": 21300,
+          "process_elapsed_ns": 130223300
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -4004,10 +4004,10 @@
       "classification": "VP",
       "mutation": "Kruskal omite última arista ordenada",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:29.523360+00:00"
+      "date": "2026-12-01T15:49:35.440043+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-desconectado-M06",
@@ -4046,8 +4046,8 @@
           ],
           "cost": 2.0
         },
-        "elapsed_ns": 20200,
-        "process_elapsed_ns": 159008000
+        "elapsed_ns": 28200,
+        "process_elapsed_ns": 124238000
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -4104,8 +4104,8 @@
             ],
             "cost": 4.0
           },
-          "elapsed_ns": 70700,
-          "process_elapsed_ns": 138574300
+          "elapsed_ns": 40500,
+          "process_elapsed_ns": 119966000
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -4150,10 +4150,10 @@
       "classification": "VP",
       "mutation": "Prim excluye vecino con índice cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:29.821418+00:00"
+      "date": "2026-12-01T15:49:35.684601+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-empates-Prim",
@@ -4202,8 +4202,8 @@
           ],
           "cost": 2.0
         },
-        "elapsed_ns": 52000,
-        "process_elapsed_ns": 130064700
+        "elapsed_ns": 79500,
+        "process_elapsed_ns": 133540000
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -4248,10 +4248,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:29.951759+00:00"
+      "date": "2026-12-01T15:49:35.818414+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-empates-Kruskal",
@@ -4300,8 +4300,8 @@
           ],
           "cost": 2.0
         },
-        "elapsed_ns": 22800,
-        "process_elapsed_ns": 129311200
+        "elapsed_ns": 39100,
+        "process_elapsed_ns": 135642500
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -4346,10 +4346,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:30.081365+00:00"
+      "date": "2026-12-01T15:49:35.954322+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-empates-M01",
@@ -4398,8 +4398,8 @@
           ],
           "cost": 2.0
         },
-        "elapsed_ns": 28600,
-        "process_elapsed_ns": 128443400
+        "elapsed_ns": 36900,
+        "process_elapsed_ns": 132117700
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -4444,10 +4444,10 @@
       "classification": "FN",
       "mutation": "Kruskal orden descendente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:30.210235+00:00"
+      "date": "2026-12-01T15:49:36.086803+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-empates-M02",
@@ -4501,8 +4501,8 @@
           ],
           "cost": 3.0
         },
-        "elapsed_ns": 18300,
-        "process_elapsed_ns": 132669500
+        "elapsed_ns": 21900,
+        "process_elapsed_ns": 134311500
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -4559,8 +4559,8 @@
             ],
             "cost": 2.0
           },
-          "elapsed_ns": 20000,
-          "process_elapsed_ns": 121527000
+          "elapsed_ns": 47400,
+          "process_elapsed_ns": 133530100
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -4605,10 +4605,10 @@
       "classification": "VP",
       "mutation": "Kruskal omite control de ciclos",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:30.464950+00:00"
+      "date": "2026-12-01T15:49:36.355129+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-empates-M03",
@@ -4653,7 +4653,7 @@
           "cost": 1.0
         },
         "elapsed_ns": 14600,
-        "process_elapsed_ns": 115483300
+        "process_elapsed_ns": 117091400
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -4710,8 +4710,8 @@
             ],
             "cost": 2.0
           },
-          "elapsed_ns": 35100,
-          "process_elapsed_ns": 119429600
+          "elapsed_ns": 28100,
+          "process_elapsed_ns": 113369600
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -4756,10 +4756,10 @@
       "classification": "VP",
       "mutation": "Prim termina prematuramente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:30.700246+00:00"
+      "date": "2026-12-01T15:49:36.585977+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-empates-M04",
@@ -4808,8 +4808,8 @@
           ],
           "cost": 2.0
         },
-        "elapsed_ns": 24100,
-        "process_elapsed_ns": 128972300
+        "elapsed_ns": 33000,
+        "process_elapsed_ns": 109942600
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -4854,10 +4854,10 @@
       "classification": "FN",
       "mutation": "Kruskal descarta peso cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:30.829486+00:00"
+      "date": "2026-12-01T15:49:36.696199+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-empates-M05",
@@ -4906,8 +4906,8 @@
           ],
           "cost": 2.0
         },
-        "elapsed_ns": 22900,
-        "process_elapsed_ns": 126391100
+        "elapsed_ns": 23900,
+        "process_elapsed_ns": 129543600
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -4952,10 +4952,10 @@
       "classification": "FN",
       "mutation": "Kruskal omite última arista ordenada",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:30.956152+00:00"
+      "date": "2026-12-01T15:49:36.826082+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 1,
       "hypothesis": {
         "id": "C1-empates-M06",
@@ -4999,8 +4999,8 @@
           ],
           "cost": 1.0
         },
-        "elapsed_ns": 16200,
-        "process_elapsed_ns": 129712000
+        "elapsed_ns": 35800,
+        "process_elapsed_ns": 127485300
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -5057,8 +5057,8 @@
             ],
             "cost": 2.0
           },
-          "elapsed_ns": 30800,
-          "process_elapsed_ns": 123859800
+          "elapsed_ns": 31000,
+          "process_elapsed_ns": 140839600
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -5103,10 +5103,10 @@
       "classification": "VP",
       "mutation": "Prim excluye vecino con índice cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:31.210120+00:00"
+      "date": "2026-12-01T15:49:37.094857+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-triangulo-Prim",
@@ -5155,8 +5155,8 @@
           ],
           "cost": 3.0
         },
-        "elapsed_ns": 31800,
-        "process_elapsed_ns": 120919500
+        "elapsed_ns": 30600,
+        "process_elapsed_ns": 131764200
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -5201,10 +5201,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:31.331384+00:00"
+      "date": "2026-12-01T15:49:37.226940+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-triangulo-Kruskal",
@@ -5253,8 +5253,8 @@
           ],
           "cost": 3.0
         },
-        "elapsed_ns": 32900,
-        "process_elapsed_ns": 122698900
+        "elapsed_ns": 22800,
+        "process_elapsed_ns": 120758400
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -5299,10 +5299,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:31.454400+00:00"
+      "date": "2026-12-01T15:49:37.348151+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-triangulo-M01",
@@ -5351,8 +5351,8 @@
           ],
           "cost": 6.0
         },
-        "elapsed_ns": 30500,
-        "process_elapsed_ns": 115738300
+        "elapsed_ns": 24000,
+        "process_elapsed_ns": 134506800
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -5422,8 +5422,8 @@
             ],
             "cost": 3.0
           },
-          "elapsed_ns": 23800,
-          "process_elapsed_ns": 118475700
+          "elapsed_ns": 25600,
+          "process_elapsed_ns": 131814300
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -5468,10 +5468,10 @@
       "classification": "VP",
       "mutation": "Kruskal orden descendente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:31.689256+00:00"
+      "date": "2026-12-01T15:49:37.615434+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-triangulo-M02",
@@ -5525,8 +5525,8 @@
           ],
           "cost": 7.0
         },
-        "elapsed_ns": 17200,
-        "process_elapsed_ns": 125349300
+        "elapsed_ns": 18000,
+        "process_elapsed_ns": 121220700
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -5583,8 +5583,8 @@
             ],
             "cost": 3.0
           },
-          "elapsed_ns": 24600,
-          "process_elapsed_ns": 116189600
+          "elapsed_ns": 23400,
+          "process_elapsed_ns": 126579000
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -5629,10 +5629,10 @@
       "classification": "VP",
       "mutation": "Kruskal omite control de ciclos",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:31.931218+00:00"
+      "date": "2026-12-01T15:49:37.863710+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-triangulo-M03",
@@ -5676,8 +5676,8 @@
           ],
           "cost": 1.0
         },
-        "elapsed_ns": 14200,
-        "process_elapsed_ns": 124858600
+        "elapsed_ns": 16400,
+        "process_elapsed_ns": 133984400
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -5734,8 +5734,8 @@
             ],
             "cost": 3.0
           },
-          "elapsed_ns": 35300,
-          "process_elapsed_ns": 120079100
+          "elapsed_ns": 37100,
+          "process_elapsed_ns": 123985200
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -5780,10 +5780,10 @@
       "classification": "VP",
       "mutation": "Prim termina prematuramente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:32.176589+00:00"
+      "date": "2026-12-01T15:49:38.122135+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-triangulo-M04",
@@ -5832,8 +5832,8 @@
           ],
           "cost": 3.0
         },
-        "elapsed_ns": 20200,
-        "process_elapsed_ns": 123128800
+        "elapsed_ns": 23600,
+        "process_elapsed_ns": 131048000
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -5878,10 +5878,10 @@
       "classification": "FN",
       "mutation": "Kruskal descarta peso cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:32.300049+00:00"
+      "date": "2026-12-01T15:49:38.253503+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-triangulo-M05",
@@ -5930,8 +5930,8 @@
           ],
           "cost": 3.0
         },
-        "elapsed_ns": 22100,
-        "process_elapsed_ns": 122136000
+        "elapsed_ns": 20900,
+        "process_elapsed_ns": 112140900
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -5976,10 +5976,10 @@
       "classification": "FN",
       "mutation": "Kruskal omite última arista ordenada",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:32.422527+00:00"
+      "date": "2026-12-01T15:49:38.366030+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-triangulo-M06",
@@ -6023,8 +6023,8 @@
           ],
           "cost": 2.0
         },
-        "elapsed_ns": 12500,
-        "process_elapsed_ns": 125572700
+        "elapsed_ns": 13400,
+        "process_elapsed_ns": 114035400
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -6082,7 +6082,7 @@
             "cost": 3.0
           },
           "elapsed_ns": 33300,
-          "process_elapsed_ns": 122945100
+          "process_elapsed_ns": 118461700
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -6127,10 +6127,10 @@
       "classification": "VP",
       "mutation": "Prim excluye vecino con índice cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:32.671480+00:00"
+      "date": "2026-12-01T15:49:38.599145+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-peso_cero-Prim",
@@ -6179,8 +6179,8 @@
           ],
           "cost": 1.0
         },
-        "elapsed_ns": 31300,
-        "process_elapsed_ns": 120621100
+        "elapsed_ns": 32700,
+        "process_elapsed_ns": 122010000
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -6225,10 +6225,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:32.792599+00:00"
+      "date": "2026-12-01T15:49:38.721502+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-peso_cero-Kruskal",
@@ -6277,8 +6277,8 @@
           ],
           "cost": 1.0
         },
-        "elapsed_ns": 22300,
-        "process_elapsed_ns": 118714200
+        "elapsed_ns": 25300,
+        "process_elapsed_ns": 128745300
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -6323,10 +6323,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:32.911705+00:00"
+      "date": "2026-12-01T15:49:38.850574+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-peso_cero-M01",
@@ -6375,8 +6375,8 @@
           ],
           "cost": 5.0
         },
-        "elapsed_ns": 22900,
-        "process_elapsed_ns": 115463400
+        "elapsed_ns": 21300,
+        "process_elapsed_ns": 114333500
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -6446,8 +6446,8 @@
             ],
             "cost": 1.0
           },
-          "elapsed_ns": 33200,
-          "process_elapsed_ns": 136349000
+          "elapsed_ns": 26000,
+          "process_elapsed_ns": 121556100
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -6492,10 +6492,10 @@
       "classification": "VP",
       "mutation": "Kruskal orden descendente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:33.164163+00:00"
+      "date": "2026-12-01T15:49:39.087352+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-peso_cero-M02",
@@ -6549,8 +6549,8 @@
           ],
           "cost": 5.0
         },
-        "elapsed_ns": 17100,
-        "process_elapsed_ns": 113037600
+        "elapsed_ns": 18200,
+        "process_elapsed_ns": 113707000
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -6607,8 +6607,8 @@
             ],
             "cost": 1.0
           },
-          "elapsed_ns": 34400,
-          "process_elapsed_ns": 126123500
+          "elapsed_ns": 31600,
+          "process_elapsed_ns": 118356200
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -6653,10 +6653,10 @@
       "classification": "VP",
       "mutation": "Kruskal omite control de ciclos",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:33.403732+00:00"
+      "date": "2026-12-01T15:49:39.319884+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-peso_cero-M03",
@@ -6700,8 +6700,8 @@
           ],
           "cost": 0.0
         },
-        "elapsed_ns": 16300,
-        "process_elapsed_ns": 131687300
+        "elapsed_ns": 19400,
+        "process_elapsed_ns": 115190600
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -6758,8 +6758,8 @@
             ],
             "cost": 1.0
           },
-          "elapsed_ns": 54100,
-          "process_elapsed_ns": 132591300
+          "elapsed_ns": 42200,
+          "process_elapsed_ns": 124140000
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -6804,10 +6804,10 @@
       "classification": "VP",
       "mutation": "Prim termina prematuramente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:33.668446+00:00"
+      "date": "2026-12-01T15:49:39.559756+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-peso_cero-M04",
@@ -6856,8 +6856,8 @@
           ],
           "cost": 5.0
         },
-        "elapsed_ns": 22800,
-        "process_elapsed_ns": 118194900
+        "elapsed_ns": 23700,
+        "process_elapsed_ns": 112928500
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -6927,8 +6927,8 @@
             ],
             "cost": 1.0
           },
-          "elapsed_ns": 26400,
-          "process_elapsed_ns": 125889200
+          "elapsed_ns": 24400,
+          "process_elapsed_ns": 117067900
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -6973,10 +6973,10 @@
       "classification": "VP",
       "mutation": "Kruskal descarta peso cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:33.913162+00:00"
+      "date": "2026-12-01T15:49:39.790380+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-peso_cero-M05",
@@ -7025,8 +7025,8 @@
           ],
           "cost": 1.0
         },
-        "elapsed_ns": 22800,
-        "process_elapsed_ns": 132337100
+        "elapsed_ns": 23700,
+        "process_elapsed_ns": 122808100
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -7071,10 +7071,10 @@
       "classification": "FN",
       "mutation": "Kruskal omite última arista ordenada",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:34.045831+00:00"
+      "date": "2026-12-01T15:49:39.913525+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-peso_cero-M06",
@@ -7118,8 +7118,8 @@
           ],
           "cost": 1.0
         },
-        "elapsed_ns": 15200,
-        "process_elapsed_ns": 124908600
+        "elapsed_ns": 14800,
+        "process_elapsed_ns": 128024000
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -7176,8 +7176,8 @@
             ],
             "cost": 1.0
           },
-          "elapsed_ns": 31600,
-          "process_elapsed_ns": 127950000
+          "elapsed_ns": 32000,
+          "process_elapsed_ns": 106701400
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -7222,10 +7222,10 @@
       "classification": "VP",
       "mutation": "Prim excluye vecino con índice cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:34.299131+00:00"
+      "date": "2026-12-01T15:49:40.148860+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-puente-Prim",
@@ -7284,8 +7284,8 @@
           ],
           "cost": 13.0
         },
-        "elapsed_ns": 45400,
-        "process_elapsed_ns": 118446800
+        "elapsed_ns": 32800,
+        "process_elapsed_ns": 115073500
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -7330,10 +7330,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:34.417927+00:00"
+      "date": "2026-12-01T15:49:40.264317+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-puente-Kruskal",
@@ -7392,8 +7392,8 @@
           ],
           "cost": 13.0
         },
-        "elapsed_ns": 25000,
-        "process_elapsed_ns": 113084000
+        "elapsed_ns": 34700,
+        "process_elapsed_ns": 119528100
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -7438,10 +7438,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:34.531373+00:00"
+      "date": "2026-12-01T15:49:40.384194+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-puente-M01",
@@ -7500,8 +7500,8 @@
           ],
           "cost": 15.0
         },
-        "elapsed_ns": 69100,
-        "process_elapsed_ns": 117059100
+        "elapsed_ns": 26300,
+        "process_elapsed_ns": 121802900
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -7576,8 +7576,8 @@
             ],
             "cost": 13.0
           },
-          "elapsed_ns": 25300,
-          "process_elapsed_ns": 125685500
+          "elapsed_ns": 30200,
+          "process_elapsed_ns": 127137100
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -7622,10 +7622,10 @@
       "classification": "VP",
       "mutation": "Kruskal orden descendente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:34.774847+00:00"
+      "date": "2026-12-01T15:49:40.633865+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-puente-M02",
@@ -7689,8 +7689,8 @@
           ],
           "cost": 16.0
         },
-        "elapsed_ns": 20600,
-        "process_elapsed_ns": 127571000
+        "elapsed_ns": 19400,
+        "process_elapsed_ns": 117094700
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -7752,8 +7752,8 @@
             ],
             "cost": 13.0
           },
-          "elapsed_ns": 24900,
-          "process_elapsed_ns": 125511800
+          "elapsed_ns": 25300,
+          "process_elapsed_ns": 133637500
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -7798,10 +7798,10 @@
       "classification": "VP",
       "mutation": "Kruskal omite control de ciclos",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:35.028620+00:00"
+      "date": "2026-12-01T15:49:40.885261+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-puente-M03",
@@ -7855,8 +7855,8 @@
           ],
           "cost": 3.0
         },
-        "elapsed_ns": 16300,
-        "process_elapsed_ns": 127115900
+        "elapsed_ns": 16700,
+        "process_elapsed_ns": 113078100
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -7918,8 +7918,8 @@
             ],
             "cost": 13.0
           },
-          "elapsed_ns": 93600,
-          "process_elapsed_ns": 127206600
+          "elapsed_ns": 31400,
+          "process_elapsed_ns": 129105900
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -7964,10 +7964,10 @@
       "classification": "VP",
       "mutation": "Prim termina prematuramente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:35.283737+00:00"
+      "date": "2026-12-01T15:49:41.128054+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-puente-M04",
@@ -8026,8 +8026,8 @@
           ],
           "cost": 13.0
         },
-        "elapsed_ns": 25700,
-        "process_elapsed_ns": 127938500
+        "elapsed_ns": 23000,
+        "process_elapsed_ns": 115164300
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -8072,10 +8072,10 @@
       "classification": "FN",
       "mutation": "Kruskal descarta peso cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:35.412098+00:00"
+      "date": "2026-12-01T15:49:41.243597+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-puente-M05",
@@ -8129,8 +8129,8 @@
           ],
           "cost": 3.0
         },
-        "elapsed_ns": 22400,
-        "process_elapsed_ns": 108497000
+        "elapsed_ns": 62000,
+        "process_elapsed_ns": 135042400
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -8192,8 +8192,8 @@
             ],
             "cost": 13.0
           },
-          "elapsed_ns": 30300,
-          "process_elapsed_ns": 122531000
+          "elapsed_ns": 30600,
+          "process_elapsed_ns": 123588400
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -8238,10 +8238,10 @@
       "classification": "VP",
       "mutation": "Kruskal omite última arista ordenada",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:35.643620+00:00"
+      "date": "2026-12-01T15:49:41.502821+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-puente-M06",
@@ -8295,8 +8295,8 @@
           ],
           "cost": 12.0
         },
-        "elapsed_ns": 15500,
-        "process_elapsed_ns": 131623100
+        "elapsed_ns": 30000,
+        "process_elapsed_ns": 120020800
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -8358,8 +8358,8 @@
             ],
             "cost": 13.0
           },
-          "elapsed_ns": 51100,
-          "process_elapsed_ns": 128625700
+          "elapsed_ns": 34600,
+          "process_elapsed_ns": 108678900
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -8404,10 +8404,10 @@
       "classification": "VP",
       "mutation": "Prim excluye vecino con índice cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:35.904394+00:00"
+      "date": "2026-12-01T15:49:41.732192+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-desconectado-Prim",
@@ -8451,8 +8451,8 @@
           ],
           "cost": 4.0
         },
-        "elapsed_ns": 40000,
-        "process_elapsed_ns": 121252400
+        "elapsed_ns": 40300,
+        "process_elapsed_ns": 111335700
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -8497,10 +8497,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:36.026040+00:00"
+      "date": "2026-12-01T15:49:41.843840+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-desconectado-Kruskal",
@@ -8544,8 +8544,8 @@
           ],
           "cost": 4.0
         },
-        "elapsed_ns": 23500,
-        "process_elapsed_ns": 121206500
+        "elapsed_ns": 21500,
+        "process_elapsed_ns": 112820100
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -8590,10 +8590,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:36.147583+00:00"
+      "date": "2026-12-01T15:49:41.956909+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-desconectado-M01",
@@ -8638,7 +8638,7 @@
           "cost": 4.0
         },
         "elapsed_ns": 22900,
-        "process_elapsed_ns": 130015800
+        "process_elapsed_ns": 115982500
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -8683,10 +8683,10 @@
       "classification": "FN",
       "mutation": "Kruskal orden descendente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:36.277885+00:00"
+      "date": "2026-12-01T15:49:42.073150+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-desconectado-M02",
@@ -8730,8 +8730,8 @@
           ],
           "cost": 4.0
         },
-        "elapsed_ns": 27600,
-        "process_elapsed_ns": 134089900
+        "elapsed_ns": 22000,
+        "process_elapsed_ns": 116560000
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -8776,10 +8776,10 @@
       "classification": "FN",
       "mutation": "Kruskal omite control de ciclos",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:36.412294+00:00"
+      "date": "2026-12-01T15:49:42.189960+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-desconectado-M03",
@@ -8823,8 +8823,8 @@
           ],
           "cost": 4.0
         },
-        "elapsed_ns": 17000,
-        "process_elapsed_ns": 138999400
+        "elapsed_ns": 47200,
+        "process_elapsed_ns": 147703500
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -8869,10 +8869,10 @@
       "classification": "FN",
       "mutation": "Prim termina prematuramente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:36.551651+00:00"
+      "date": "2026-12-01T15:49:42.337943+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-desconectado-M04",
@@ -8916,8 +8916,8 @@
           ],
           "cost": 4.0
         },
-        "elapsed_ns": 27800,
-        "process_elapsed_ns": 151843100
+        "elapsed_ns": 23400,
+        "process_elapsed_ns": 123905100
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -8962,10 +8962,10 @@
       "classification": "FN",
       "mutation": "Kruskal descarta peso cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:36.703805+00:00"
+      "date": "2026-12-01T15:49:42.462119+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-desconectado-M05",
@@ -9004,8 +9004,8 @@
           ],
           "cost": 2.0
         },
-        "elapsed_ns": 33600,
-        "process_elapsed_ns": 137342700
+        "elapsed_ns": 32400,
+        "process_elapsed_ns": 120777200
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -9062,8 +9062,8 @@
             ],
             "cost": 4.0
           },
-          "elapsed_ns": 25100,
-          "process_elapsed_ns": 136891700
+          "elapsed_ns": 33900,
+          "process_elapsed_ns": 118301700
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -9108,10 +9108,10 @@
       "classification": "VP",
       "mutation": "Kruskal omite última arista ordenada",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:36.978436+00:00"
+      "date": "2026-12-01T15:49:42.701615+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-desconectado-M06",
@@ -9150,8 +9150,8 @@
           ],
           "cost": 2.0
         },
-        "elapsed_ns": 17400,
-        "process_elapsed_ns": 135142800
+        "elapsed_ns": 13900,
+        "process_elapsed_ns": 132733000
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -9208,8 +9208,8 @@
             ],
             "cost": 4.0
           },
-          "elapsed_ns": 38700,
-          "process_elapsed_ns": 129230100
+          "elapsed_ns": 104800,
+          "process_elapsed_ns": 117430000
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -9254,10 +9254,10 @@
       "classification": "VP",
       "mutation": "Prim excluye vecino con índice cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:37.243188+00:00"
+      "date": "2026-12-01T15:49:42.952160+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-empates-Prim",
@@ -9306,8 +9306,8 @@
           ],
           "cost": 2.0
         },
-        "elapsed_ns": 33200,
-        "process_elapsed_ns": 121009100
+        "elapsed_ns": 39000,
+        "process_elapsed_ns": 138049300
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -9352,10 +9352,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:37.364616+00:00"
+      "date": "2026-12-01T15:49:43.090507+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-empates-Kruskal",
@@ -9404,8 +9404,8 @@
           ],
           "cost": 2.0
         },
-        "elapsed_ns": 24200,
-        "process_elapsed_ns": 123693100
+        "elapsed_ns": 30600,
+        "process_elapsed_ns": 121657700
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -9450,10 +9450,10 @@
       "classification": "VN",
       "mutation": null,
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:37.488690+00:00"
+      "date": "2026-12-01T15:49:43.212444+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-empates-M01",
@@ -9502,8 +9502,8 @@
           ],
           "cost": 2.0
         },
-        "elapsed_ns": 24400,
-        "process_elapsed_ns": 129213000
+        "elapsed_ns": 29500,
+        "process_elapsed_ns": 121617300
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -9548,10 +9548,10 @@
       "classification": "FN",
       "mutation": "Kruskal orden descendente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:37.618180+00:00"
+      "date": "2026-12-01T15:49:43.334379+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-empates-M02",
@@ -9605,8 +9605,8 @@
           ],
           "cost": 3.0
         },
-        "elapsed_ns": 19000,
-        "process_elapsed_ns": 126799700
+        "elapsed_ns": 17100,
+        "process_elapsed_ns": 121476800
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -9663,8 +9663,8 @@
             ],
             "cost": 2.0
           },
-          "elapsed_ns": 23400,
-          "process_elapsed_ns": 134745900
+          "elapsed_ns": 22500,
+          "process_elapsed_ns": 123031000
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -9709,10 +9709,10 @@
       "classification": "VP",
       "mutation": "Kruskal omite control de ciclos",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:37.880133+00:00"
+      "date": "2026-12-01T15:49:43.579322+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-empates-M03",
@@ -9756,8 +9756,8 @@
           ],
           "cost": 1.0
         },
-        "elapsed_ns": 15200,
-        "process_elapsed_ns": 129274500
+        "elapsed_ns": 17800,
+        "process_elapsed_ns": 136073500
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -9814,8 +9814,8 @@
             ],
             "cost": 2.0
           },
-          "elapsed_ns": 55400,
-          "process_elapsed_ns": 146657300
+          "elapsed_ns": 39500,
+          "process_elapsed_ns": 118833900
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -9860,10 +9860,10 @@
       "classification": "VP",
       "mutation": "Prim termina prematuramente",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:38.156564+00:00"
+      "date": "2026-12-01T15:49:43.834615+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-empates-M04",
@@ -9912,8 +9912,8 @@
           ],
           "cost": 2.0
         },
-        "elapsed_ns": 24500,
-        "process_elapsed_ns": 143825300
+        "elapsed_ns": 26500,
+        "process_elapsed_ns": 131183800
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -9958,10 +9958,10 @@
       "classification": "FN",
       "mutation": "Kruskal descarta peso cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:38.300721+00:00"
+      "date": "2026-12-01T15:49:43.966089+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-empates-M05",
@@ -10010,8 +10010,8 @@
           ],
           "cost": 2.0
         },
-        "elapsed_ns": 22800,
-        "process_elapsed_ns": 125379800
+        "elapsed_ns": 27800,
+        "process_elapsed_ns": 158284500
       },
       "evaluation": {
         "decision": "Aceptado",
@@ -10056,10 +10056,10 @@
       "classification": "FN",
       "mutation": "Kruskal omite última arista ordenada",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:38.426403+00:00"
+      "date": "2026-12-01T15:49:44.124662+00:00"
     },
     {
-      "run_id": "eaf72ec0bcef4dac99c5fa0d9e743076",
+      "run_id": "1bda82ff7a2d4addba2eae4bc1c9ef21",
       "cycle": 2,
       "hypothesis": {
         "id": "C2-empates-M06",
@@ -10103,8 +10103,8 @@
           ],
           "cost": 1.0
         },
-        "elapsed_ns": 13700,
-        "process_elapsed_ns": 132032100
+        "elapsed_ns": 13900,
+        "process_elapsed_ns": 189748300
       },
       "evaluation": {
         "decision": "Rechazado",
@@ -10161,8 +10161,8 @@
             ],
             "cost": 2.0
           },
-          "elapsed_ns": 46700,
-          "process_elapsed_ns": 129604000
+          "elapsed_ns": 31600,
+          "process_elapsed_ns": 150051500
         },
         "evaluation": {
           "decision": "Aceptado",
@@ -10207,7 +10207,7 @@
       "classification": "VP",
       "mutation": "Prim excluye vecino con índice cero",
       "human_review": "Pendiente",
-      "date": "2026-12-01T14:10:38.688498+00:00"
+      "date": "2026-12-01T15:49:44.465114+00:00"
     }
   ],
   "environment": {
@@ -10221,11 +10221,11 @@
       "pandas": "3.1.1",
       "streamlit": "1.67.0"
     },
-    "commit": "f4a21cf37dbf1a2dfdd0f4c3fd72b3516c9775bc",
+    "commit": "a90cb7c2256c26eb9ca7f59501103cefe6ade6de",
     "dirty": true,
-    "source_sha256": "2fbfa314a2f85fe2b0c27a68375b217206abc903c1bd95fb13356e011cafe8d0",
+    "source_sha256": "de4b23e285d29ea59407110d75ddb70197172e562cd5b9a97e000b9207180448",
     "isolation": "venv + subproceso -I con entorno reducido; sin sandbox de SO ni bloqueo físico de red",
-    "date": "2026-12-01T14:10:38.839116+00:00"
+    "date": "2026-12-01T15:49:44.618029+00:00"
   },
   "stop": "2 ciclos completos sobre banco fijo; máximo 80 hipótesis. No se afirma convergencia universal.",
   "ai_availability": "Generador programático sin LLM en ejecución. Categoría A-D pendiente de confirmar con docente: la guía no define equivalencias. Asistencia de desarrollo declarada por separado."

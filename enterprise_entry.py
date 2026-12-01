@@ -8,7 +8,7 @@ import pandas as pd
 import streamlit as st
 
 MENU=['Centro de decisiones','Inteligencia financiera','Optimización de redes','Auditoría algorítmica',
-      'Laboratorio de rendimiento','Reportes','Trazabilidad','Acerca de AudRithm']
+      'Laboratorio de rendimiento','Reportes','Trazabilidad','Acerca de AudRithm','Empresa y planes']
 
 
 def main():
@@ -16,6 +16,8 @@ def main():
     st.html('<style>.aud-label{letter-spacing:2px;font-size:11px;color:#059669}h1{letter-spacing:-1px}</style>')
     st.sidebar.title('◈ AudRithm')
     st.sidebar.caption('ALGORITHM INTELLIGENCE\n& DECISION ASSURANCE')
+    from commercial.ui import sidebar_access, commercial_page
+    sidebar_access()
     page=st.sidebar.radio('Navegación',MENU,key='enterprise_navigation')
     st.sidebar.link_button('Repositorio del equipo ↗','https://github.com/yrenecorralesg-ux/AudRithm')
     st.sidebar.caption('Prototipo empresarial académico · UNEG · Equipo 5\nDecisiones inteligentes. Resultados verificables.')
@@ -52,6 +54,7 @@ def main():
             path=ROOT/name
             if path.exists():st.markdown(path.read_text(encoding='utf-8'))
             else:st.info('Documento en preparación; sin evidencia para afirmar cumplimiento.')
+    elif page==MENU[8]:commercial_page()
     else:
         st.title('Acerca de AudRithm')
         st.write('UNEG · Maestría en Tecnologías de la Información · Análisis y Diseño de Algoritmos · Equipo 5')

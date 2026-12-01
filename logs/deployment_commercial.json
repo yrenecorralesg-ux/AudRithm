@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-01",
+  "target": "https://audrithm.streamlit.app/",
+  "qa_tests": 113,
+  "qa_exit_code": 0,
+  "app_test_modules": 9,
+  "academic_records": 80,
+  "measured_observations": 150,
+  "oidc_activated": false,
+  "postgres_provisioned": false,
+  "payments_activated": false,
+  "currency": "VES",
+  "private_service_verified": "SQLite local: 7 tests; PostgreSQL/OIDC pending external configuration",
+  "publication_state": "prepared; remote verification recorded after push"
+}

@@ -152,3 +152,16 @@ dependencias están declaradas y las rutas se anclan a la raíz. No hay segundo 
 Pendientes finales: revisión y contribuciones reales, nivel A-D, informe PDF
 <=12 páginas más anexos, video, aprobación del equipo y tags v0.1-parte1/v1.0-final.
 La trazabilidad detallada está en bitacora/matriz_integrador.md.
+
+## Base comercial · Venezuela / VES
+
+La navegación incluye **Empresa y planes**: demo pública de cuatro roles y
+proyectos temporales. El espacio privado está implementado para OIDC y PostgreSQL,
+pero cerrado hasta configurar ambos servicios. No hay cuentas reales ni pagos
+activados en esta entrega. Planes propuestos en VES, sin precios definitivos.
+
+Activación y límites: [docs/commercial_activation.md](docs/commercial_activation.md).
+Requisitos de la imagen: [docs/estado_requisitos_imagen.md](docs/estado_requisitos_imagen.md).
+Configuración sin credenciales: [.streamlit/secrets.example.toml](.streamlit/secrets.example.toml).
+El servicio privado se prueba con SQLite local; PostgreSQL y login real requieren
+validación posterior al provisionamiento. La demo no persiste datos privados.

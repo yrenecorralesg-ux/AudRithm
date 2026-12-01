@@ -30,6 +30,8 @@ def dashboard():
     st.image(str(ROOT/'assets/audrithm-auditoria-empresarial.png'),width='stretch')
     st.title('Algorithm Intelligence & Decision Assurance')
     st.write('Decisiones inteligentes. Resultados verificables.')
+    st.caption('Para equipos de ingeniería: compare alternativas, detecte errores y documente cada decisión.')
+    st.button('Explorar empresa y planes', on_click=lambda: st.session_state.update(enterprise_navigation='Empresa y planes'))
     st.iframe(ROOT/'assets/agent_workflow.html',height='content',alt='Diagrama animado del agente de auditoría')
     report=latest_audit();network=st.session_state.get('network_analysis')
     cols=st.columns(4)
@@ -172,6 +174,10 @@ def performance_page():
 
 def reports_page():
     st.title('Reportes y certificados')
+    with st.expander('Estado de los requisitos de la imagen'):
+        st.markdown((ROOT/'docs/estado_requisitos_imagen.md').read_text(encoding='utf-8'))
+    with st.expander('Activación comercial y pendientes'):
+        st.markdown((ROOT/'docs/commercial_activation.md').read_text(encoding='utf-8'))
     report=latest_audit()
     if report:
         downloads(report)
