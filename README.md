@@ -1,3 +1,5 @@
+> Actualización 03-12-2026: consultar [matriz final](docs/matriz_final.md) y el expediente de defensa. Las cifras y pendientes de diciembre 1 que siguen son históricos.
+
 # AudRithm Enterprise
 
 **Algorithm Intelligence & Decision Assurance**
@@ -9,6 +11,13 @@ independiente con generador programático y configuración opcional de escenario
 empresarial: no certificado ni listo para operación crítica.
 
 ## Estado de trabajo
+Expediente de defensa del 4 de diciembre: [PDF de ocho páginas](output/pdf/AudRithm_Expediente_Defensa.pdf),
+[matriz final](docs/matriz_final.md), [reproducción desde clon limpio](report/evidencia_clon_limpio.md)
+y [bitácora consolidada](bitacora/consolidada_2026-12-03.md). La matriz original de ocho requisitos
+sigue en [Bitácora 1](docs/matriz_cumplimiento.md). Reportes permite consultar ambas y descargar el PDF.
+La reproducción de f412d12 pasó 139 pruebas, 80 registros y 150 mediciones; diez vistas sin excepciones.
+La revisión humana, la llamada real a Gemini, la ejecución Docker sin red y el video siguen pendientes.
+
 Integración Enterprise autorizada para publicación el 1 de diciembre de 2026.
 La aplicación Streamlit usa `app.py` en la rama `main`. Incluye el diagrama
 animado de auditoría en Inicio. `VERSION` conserva el identificador académico;

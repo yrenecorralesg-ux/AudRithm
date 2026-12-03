@@ -1,0 +1,21 @@
+{
+  "algorithm": "SHA256",
+  "normalization": "Text CRLF normalized to LF; PNG bytes unchanged",
+  "files": {
+    "app_enterprise.json": "1ab1906688dff61cec14dfa68c84334802a65c18e8598e5c23db0bcb3661f564",
+    "audit.jsonl": "7984b552d09afc7e52503e7b29134616b796ebbf76bc346ed204b726da4b6923",
+    "clean_clone.json": "e4e01ab254f622787115f6a0b8bf5ddebccb4ad8acd6163036a65f93d2efb895",
+    "detection_matrix.csv": "06cea65ab994d03ef0610796bb2f8652a1dd07832c239240016c94b2a4b2c375",
+    "experiments/metadata.json": "758bc577dd555bf8297405f336e0483a882f5486f20b10c36b283785a8fbcbb3",
+    "experiments/performance.png": "f55506840fdbaf6c5ad2b54b3e9aaac0bdf1075eb1b8707c15b5afd6a1f8f0ec",
+    "experiments/raw.csv": "56ebef23b08ff6b135a09cf99eb7b41fa1f69fb3553b5cd77d3cddf1d7a77f09",
+    "experiments/summary.csv": "93453216dd1433b5dfdd805d0396da73dca77529d590358c9c05342c4f695764",
+    "git_status_after.txt": "c4a66223325acbe6811fc648ae118bae2621e92e0bcbcffcc300dbc7d9c7d475",
+    "latest_audit.json": "90f7d3d83a384d5f7a183eb0ad4d1db930ac2cb11fbc6df0a8b78e42c3732847",
+    "qa_enterprise.json": "a811d3a6f55b5960f0d8f0cca3af8da80b8aa22276abac1b79739c71a407e7fd",
+    "refuted_generator_claim.json": "df28fca5f826849de263bae550ba049c872a44b90f523d95ab18f9dae247c5d9",
+    "reports_page_check.json": "3354c511f26c1deec69d4f058ff8051039c6b5be2e3f3cb091611a6aad1d3fa6",
+    "requirements-resolved.txt": "3e1594dc97b21ddbf1de88a77aba564d111ae74cf105a2e6674e6b154318fc21",
+    "tests.xml": "ad42229b6543da78642f26d3de4994496310520117d169c11bc156f0d3a455bb"
+  }
+}

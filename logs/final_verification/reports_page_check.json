@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-03",
+  "scope": "Post-reproduction UI change: Reports PDF and both compliance matrices",
+  "result": "passed",
+  "exception_count": 0,
+  "command": "Streamlit AppTest login and navigation to Reportes",
+  "limitation": "Targeted check after clean-clone baseline; Docker not executed"
+}

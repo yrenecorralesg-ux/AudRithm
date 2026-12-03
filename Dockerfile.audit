@@ -1,0 +1,10 @@
+FROM python:3.13-slim
+WORKDIR /opt/audrithm
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+RUN useradd --uid 10001 --create-home auditor && mkdir /evidence && chown auditor /evidence
+USER auditor
+VOLUME ["/evidence"]
+ENV HOME=/tmp PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/tmp/matplotlib
+ENTRYPOINT ["python", "-I", "/opt/audrithm/scripts/run_isolated.py"]

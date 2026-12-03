@@ -1,7 +1,7 @@
 # Procedencia e integración
 
 AudRithm es el repositorio principal, base f4a21cf. Rama local:
-feature/audrithm-enterprise-integration. No se publicó ni fusionó esta integración.
+feature/audrithm-enterprise-integration. La integración se publicó en main; el clon de cierre verificó f412d128188f5681d6da68cd633a443969b607b9.
 
 Fuente de redes: Joha0012/Bitacora-2-Arbol-de-expansion-minima-Prim-y-Kruskal,
 commit bee5cb7c75b9bc2a6d222933893db74f34a48f56. Se copiaron sin modificaciones

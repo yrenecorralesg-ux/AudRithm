@@ -1,3 +1,5 @@
+> Actualización 03-12-2026: consultar [matriz final](../docs/matriz_final.md) y el expediente de defensa. Las cifras y pendientes de diciembre 1 que siguen son históricos.
+
 # Verificación de la lista de requisitos de la imagen
 
 Revisión: 1 de diciembre de 2026. Esta lista compara requisitos aportados por el

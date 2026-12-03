@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+.env.*
+.streamlit/secrets.toml
+**/*secret*.toml
+**/__pycache__
+.pytest_cache
+.hypothesis
+tmp
+output
+remote-review

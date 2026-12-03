@@ -239,6 +239,13 @@ def performance_page():
 
 def reports_page():
     st.title('Reportes y certificados')
+    packet=ROOT/'output/pdf/AudRithm_Expediente_Defensa.pdf'
+    if packet.exists():
+        st.download_button('Descargar expediente de defensa (8 páginas)',packet.read_bytes(),packet.name,'application/pdf')
+    with st.expander('Matriz de cumplimiento para la defensa final'):
+        st.markdown((ROOT/'docs/matriz_final.md').read_text(encoding='utf-8'))
+    with st.expander('Ocho requisitos de la Bitácora 1'):
+        st.markdown((ROOT/'docs/matriz_cumplimiento.md').read_text(encoding='utf-8'))
     with st.expander('Estado de los requisitos de la imagen'):
         st.markdown((ROOT/'docs/estado_requisitos_imagen.md').read_text(encoding='utf-8'))
     with st.expander('Activación comercial y pendientes'):

@@ -1,5 +1,32 @@
 # Exposición: 10 minutos + 5 de preguntas
 
+Actualización para el 04-12-2026. Presentación guardada en Spaces, cinco láminas.
+Orden y tiempos: Yrene (1:20), David (2:40 con demo), Bryan (2:00), Johana (2:00), José (2:00).
+Total 10:00. Si se usa el video de 90 segundos, forma parte del tiempo de David.
+La descripción anterior por números que sigue conserva el esquema histórico de diciembre 1.
+
+Estado verificado: clon limpio f412d12, 139 pruebas, 80 registros, 150 mediciones y diez vistas.
+IA A declarada por el equipo. Matriz: 38 VP, 22 FN, 20 VN, 0 FP. Cada mutante tiene detector.
+Gemini está implementado con revisión de hipótesis y CSV, pero falta llamada real del proveedor.
+La receta Docker requiere ejecución. PDF de revisión en output/pdf/AudRithm_Expediente_Defensa.pdf.
+
+Lámina 1: Yrene abre con «¿Cómo sabemos que una solución que conecta toda la red también utiliza bien el presupuesto?».
+Explica alcance MST, contrato, arquitectura y diferencia entre propuesta y evaluación.
+
+Lámina 2: David explica el ciclo y muestra Prim 3 frente a M01 6 en el triángulo, rechazo por optimalidad,
+corrección aceptada y segundo ciclo. Vincula validadores con seis y cinco negativas y pruebas de propiedades.
+
+Lámina 3: Bryan muestra comprador y caso JECANIRA, 118 frente a 92 y reducción estimada 26 (22,03%).
+Los motores correctos conservan el óptimo; el ahorro del plan se compara contra la referencia válida.
+
+Lámina 4: Johana explica CSV, perfil empresarial, prompt, revisión y aprobación de casos. Presenta matriz
+de detección y la supervivencia por instancia; menciona CSV/JSON operativos y conectores futuros.
+
+Lámina 5: José explica hipótesis refutable, propuesta comercial VES y límites. Cierra con diferencia
+entre evidencia medida y argumento matemático, crítica humana, Gemini y aislamiento pendientes.
+
+---
+
 ## 1. Problema, alcance y valor (1:30)
 AudRithm integra análisis de secuencias y optimización de redes. Núcleo profundo:
 Prim/Kruskal con Union-Find. Entrada: grafo no dirigido y costos no negativos.
