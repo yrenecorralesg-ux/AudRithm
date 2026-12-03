@@ -5,7 +5,7 @@ Decisiones inteligentes. Resultados verificables.
 
 Aplicación única Python/Streamlit del Equipo 5, UNEG. Integra secuencias
 (Kadane y fuerza bruta), redes (Prim y Kruskal con Union-Find) y auditoría
-independiente con generador programático. Prototipo académico con presentación
+independiente con generador programático y configuración opcional de escenarios con Gemini. Prototipo académico con presentación
 empresarial: no certificado ni listo para operación crítica.
 
 ## Estado de trabajo
@@ -165,3 +165,18 @@ Requisitos de la imagen: [docs/estado_requisitos_imagen.md](docs/estado_requisit
 Configuración sin credenciales: [.streamlit/secrets.example.toml](.streamlit/secrets.example.toml).
 El servicio privado se prueba con SQLite local; PostgreSQL y login real requieren
 validación posterior al provisionamiento. La demo no persiste datos privados.
+
+## Configuración inicial con Gemini
+
+La vista **Configurar escenario con IA** prepara un prompt a partir del perfil
+empresarial. Gemini propone hipótesis y datos sintéticos de prueba. El usuario
+revisa la tabla, verifica las expectativas y confirma la carga del CSV en Redes.
+La auditoría también admite los tres casos del escenario confirmado.
+
+Se conserva el listado de vértices aislados en JSON. No se sobrescriben los datos
+del repositorio. La unidad de costo corresponde al perfil, sin asumir USD.
+
+Activación, límites y pasos para Google AI Studio/Streamlit:
+[docs/gemini_setup.md](docs/gemini_setup.md). Sin clave puede recorrerse el ejemplo
+local, identificado como programático y sin llamadas a IA. Las pruebas HTTP usan
+respuestas simuladas; la llamada real requiere la clave privada del propietario.

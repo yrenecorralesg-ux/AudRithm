@@ -61,7 +61,7 @@ def demo_gate():
 
 
 def demo_sidebar():
-    st.sidebar.caption(COMPANY)
+    st.sidebar.caption(st.session_state.get('demo_company',COMPANY))
     st.sidebar.caption('Analista de planificación · acceso de demostración')
     if st.sidebar.button('Cerrar sesión de demostración'):
         st.session_state.clear()

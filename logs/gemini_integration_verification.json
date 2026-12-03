@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-03T22:36:05.816040+00:00",
+  "full_suite": 139,
+  "ui_views": 10,
+  "scenario_service_tests": 18,
+  "wizard_app_test": "passed",
+  "provider_http": "mocked: valid response, quota error and truncated output",
+  "live_provider_request": "pending owner API key",
+  "csv_loading": "verified with session-only local example",
+  "synthetic_data": true,
+  "external_credentials_committed": false,
+  "docs": "docs/gemini_setup.md"
+}

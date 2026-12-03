@@ -32,6 +32,7 @@ def dashboard():
     st.write('Decisiones inteligentes. Resultados verificables.')
     st.caption('Para equipos de ingeniería: compare alternativas, detecte errores y documente cada decisión.')
     st.button('Explorar empresa y planes', on_click=lambda: st.session_state.update(enterprise_navigation='Empresa y planes'))
+    st.button('Configurar mi empresa con IA',on_click=lambda:st.session_state.update(enterprise_navigation='Configurar escenario con IA'))
     st.iframe(ROOT/'assets/agent_workflow.html',height='content',alt='Diagrama animado del agente de auditoría')
     report=latest_audit();network=st.session_state.get('network_analysis')
     cols=st.columns(4)
@@ -66,9 +67,21 @@ def read_network(frame, n=None):
 def network_page():
     st.title('Optimización de infraestructura y redes')
     st.write('Entrada: ubicaciones, conexiones candidatas y costos. Salida: bosque de costo mínimo por componente; no calcula rutas más cortas.')
-    source=st.radio('Fuente',['Demostración Ciudad Guayana','Editar conexiones','Cargar CSV'],horizontal=True)
+    active=st.session_state.get('scenario_active')
+    sources=['Demostración Ciudad Guayana','Editar conexiones','Cargar CSV']+(['Escenario configurado'] if active else [])
+    source=st.radio('Fuente',sources,horizontal=True,key='network_source')
     default=pd.read_csv(ROOT/'data/red_municipal.csv')
-    st.caption('Escenario de planificación Ciudad Guayana · costos estimados de conexiones, expresados en miles de USD. Requieren cotización y validación técnica antes de ejecutar una obra. La oferta del software en VES es independiente de este presupuesto.')
+    configured=source=='Escenario configurado'
+    unit=active['metadata']['profile']['cost_unit'] if configured else 'miles USD'
+    if configured:
+        from agent.scenario import graph_for
+        case=next(c for c in active['bundle']['cases'] if c['id']==active['case_id'])
+        default=pd.DataFrame(case['edges'],columns=['origen','destino','costo'])
+        st.text(active['metadata']['profile']['company']+' / '+case['title'])
+        st.caption('Datos sintéticos de prueba · origen: '+active['metadata']['provider']+' · unidad: '+unit)
+        st.download_button('Descargar CSV activo',active['csv'],case['id']+'.csv','text/csv')
+    else:
+        st.caption('Escenario de planificación Ciudad Guayana · costos estimados de conexiones, expresados en miles de USD. Requieren cotización y validación técnica antes de ejecutar una obra. La oferta del software en VES es independiente de este presupuesto.')
     n=None
     if source=='Editar conexiones':
         default=st.data_editor(default,num_rows='dynamic',key='graph_editor',width='stretch')
@@ -80,7 +93,9 @@ def network_page():
         try:default=pd.read_csv(file)
         except (ValueError,UnicodeError) as exc:st.error(str(exc));return
         n=st.number_input('Total de nodos; 0 para inferir',0,300,0)
-    try:g,names=read_network(default,n)
+    try:
+        if configured:g,names=graph_for(case),case['vertices']
+        else:g,names=read_network(default,n)
     except (ValueError,TypeError,KeyError) as exc:st.error(str(exc));return
     st.dataframe(default,hide_index=True,width='stretch')
     selected=st.selectbox('Motor',['Ambos','Prim','Kruskal'])
@@ -88,6 +103,8 @@ def network_page():
         from algorithms.business_case import executive_analysis
         with st.spinner('Validando propuestas y midiendo ambos motores con repeticiones…'):
             st.session_state.network_executive=executive_analysis(g)
+            st.session_state.network_executive['cost_unit']=unit
+            if configured:st.session_state.network_executive['scenario_provenance']=active['metadata']
         results={}
         for name,fn in [('Prim',prim_forest),('Kruskal',kruskal)]:
             if selected not in ('Ambos',name):continue
@@ -99,7 +116,7 @@ def network_page():
     if results:
         if st.session_state.get('network_input')!=serialize_graph(g):st.warning('La entrada cambió. Reejecute para actualizar los resultados.');return
         if 'network_executive' in st.session_state:
-            executive_result(st.session_state.network_executive,names)
+            executive_result(st.session_state.network_executive,names,unit)
         h=original(g);pos=nx.spring_layout(h,seed=20261201)
         for name,data in results.items():
             st.subheader(name)
@@ -120,19 +137,19 @@ def network_page():
     st.warning('Un bosque no conecta componentes sin aristas entre ellos. Minimizar costo no garantiza redundancia, capacidad eléctrica, permisos, continuidad ni tolerancia a fallos. Se requiere evaluación profesional.')
 
 
-def executive_result(report,names):
+def executive_result(report,names,unit='miles USD'):
     st.subheader('Resultado ejecutivo · evaluación de alternativas')
     budget=report['budget']; timing=report['timing']
     st.write('Objetivo: mantener la cobertura de las instalaciones y reducir el presupuesto de conexiones, con resultados verificados.')
     cols=st.columns(4)
-    cols[0].metric('Presupuesto inicial (miles USD)',f"{budget['initial_cost']:,.2f}")
-    cols[1].metric('Presupuesto optimizado (miles USD)',f"{budget['optimized_cost']:,.2f}")
-    cols[2].metric('Reducción estimada (miles USD)',f"{budget['reduction']:,.2f}")
+    cols[0].metric('Presupuesto inicial ('+unit+')',f"{budget['initial_cost']:,.2f}")
+    cols[1].metric('Presupuesto optimizado ('+unit+')',f"{budget['optimized_cost']:,.2f}")
+    cols[2].metric('Reducción estimada ('+unit+')',f"{budget['reduction']:,.2f}")
     cols[3].metric('Reducción del presupuesto',f"{budget['reduction_pct']:.2f} %" if budget['reduction_pct'] is not None else 'No aplica: base cero')
     st.caption('Propuesta inicial: cobertura por orden de registro (BFS), sin seleccionar por costo. Ambas propuestas cubren los mismos componentes. No se compara contra construir todas las conexiones.')
-    st.bar_chart(pd.DataFrame({'Alternativa':['Inicial','Optimizada'],'Costo estimado (miles USD)':[budget['initial_cost'],budget['optimized_cost']]}).set_index('Alternativa'))
+    st.bar_chart(pd.DataFrame({'Alternativa':['Inicial','Optimizada'],'Costo estimado ('+unit+')':[budget['initial_cost'],budget['optimized_cost']]}).set_index('Alternativa'))
     if budget['reduction']>0:
-        st.success(f"Se identifica una reducción potencial de {budget['reduction']:g} miles de USD en el presupuesto de conexiones. Prim y Kruskal coinciden en el costo mínimo de {budget['optimized_cost']:g} miles de USD.")
+        st.success(f"Se identifica una reducción potencial de {budget['reduction']:g} {unit} en el presupuesto de conexiones. Prim y Kruskal coinciden en el costo mínimo de {budget['optimized_cost']:g} {unit}.")
     else:
         st.info('La propuesta inicial ya tiene costo mínimo; no se identifica reducción adicional en esta entrada.')
     st.subheader('Eficiencia computacional · misma entrada y mismo costo óptimo')
@@ -144,7 +161,7 @@ def executive_result(report,names):
     st.caption('Siete repeticiones de diez llamadas por motor; orden alternado y calentamiento previo. Preparación y validadores fuera del cronometraje. En grafos pequeños los tiempos son sensibles al ruido del entorno. No se infiere ahorro de dinero de la diferencia en microsegundos.')
     if budget['components']>1:st.warning(f"La entrada contiene {budget['components']} componentes: el resultado optimiza cada componente, pero no conecta la red completa.")
     with st.expander('Conexiones y evidencia del presupuesto inicial'):
-        st.dataframe(pd.DataFrame([{'Origen':names[u],'Destino':names[v],'Costo estimado (miles USD)':w} for u,v,w in budget['baseline']['edges']]),hide_index=True)
+        st.dataframe(pd.DataFrame([{'Origen':names[u],'Destino':names[v],'Costo estimado ('+unit+')':w} for u,v,w in budget['baseline']['edges']]),hide_index=True)
         st.json(report['environment'])
     st.info('Conclusión: la reducción de presupuesto corresponde al modelo de costos y conexiones ingresado; los tiempos son evidencia empírica de esta ejecución. El criterio de optimalidad se respalda en los validadores y su justificación matemática. La aprobación de ingeniería queda pendiente.')
     st.download_button('Descargar resultado ejecutivo',json.dumps(report,ensure_ascii=False,indent=2),'resultado_ejecutivo.json','application/json')
@@ -153,20 +170,34 @@ def executive_result(report,names):
 
 def audit_page():
     st.title('Agente de auditoría algorítmica')
-    st.write('Proponer → Ejecutar → Verificar → Corregir. Generador programático, ejecutor fijo y evaluación determinista independiente. Sin API de IA en ejecución.')
-    mode=st.radio('Alcance',['Demo rápida: correcto y mutante','Banco completo: seis mutantes'],horizontal=True)
-    st.caption('La demo usa un triángulo verificable manualmente: costos 1, 2 y 4; óptimo 3. Los mutantes son errores reales de lógica sembrados y se identifican como tales.')
+    st.write('Proponer → Ejecutar → Verificar → Corregir. Banco con generador programático y validadores deterministas. La configuración opcional con Gemini aporta casos e hipótesis que se verifican por separado.')
+    active=st.session_state.get('scenario_active')
+    scopes=['Demo rápida: correcto y mutante','Banco completo: seis mutantes']+(['Casos del escenario configurado'] if active else [])
+    mode=st.radio('Alcance',scopes,horizontal=True)
+    st.caption('La demo rápida usa un triángulo con costos 1, 2 y 4; óptimo 3. El escenario configurado usa los datos confirmados por el usuario. Los mutantes son errores de lógica sembrados.')
     if st.button('Ejecutar auditoría',type='primary'):
         from agent.orchestrator import cases
+        generated=mode=='Casos del escenario configurado'
+        graphs={'triangulo':cases()['triangulo']} if mode.startswith('Demo') else None
+        if generated:
+            from agent.scenario import graph_for,verify_hypotheses
+            graphs={c['id']:graph_for(c) for c in active['bundle']['cases']}
         bar=st.progress(0.0)
         with st.spinner('Ejecutando hipótesis en subprocesos revisados…'):
             report=audit(variants=['Prim','M01'] if mode.startswith('Demo') else None,
-                         graphs={'triangulo':cases()['triangulo']} if mode.startswith('Demo') else None,
+                         graphs=graphs,
                          cycles=2,progress=bar.progress)
+        if generated:
+            report['scenario_provenance']=active['metadata']
+            report['generated_hypotheses']=verify_hypotheses(active['bundle'])
+            report['ai_availability']='Propuestas del configurador: '+active['metadata']['provider']+'. Hipótesis estructuradas verificadas por separado; generador del banco de mutantes programático.'
         st.session_state.enterprise_audit=report
     report=latest_audit()
     if not report:st.info('Sin evidencia todavía. Ejecute una auditoría.');return
     st.dataframe(pd.DataFrame(detection_rows(report)),hide_index=True,width='stretch')
+    if 'generated_hypotheses' in report:
+        with st.expander('Verificación de las hipótesis del escenario'):
+            st.json(report['generated_hypotheses'])
     with st.expander('Hipótesis, resultados, certificados y correcciones',expanded=True):
         index=st.selectbox('Registro',range(len(report['records'])),format_func=lambda i:report['records'][i]['hypothesis']['id'])
         st.json(report['records'][index])

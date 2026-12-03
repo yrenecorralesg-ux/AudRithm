@@ -8,7 +8,7 @@ import pandas as pd
 import streamlit as st
 
 MENU=['Centro de decisiones','Inteligencia financiera','Optimización de redes','Auditoría algorítmica',
-      'Laboratorio de rendimiento','Reportes','Trazabilidad','Acerca de AudRithm','Empresa y planes']
+      'Laboratorio de rendimiento','Reportes','Trazabilidad','Acerca de AudRithm','Empresa y planes','Configurar escenario con IA']
 
 
 def main():
@@ -21,6 +21,7 @@ def main():
         demo_sidebar()
     st.sidebar.title('◈ AudRithm')
     st.sidebar.caption('ALGORITHM INTELLIGENCE\n& DECISION ASSURANCE')
+    st.sidebar.button('Configurar nuevo escenario',on_click=lambda:st.session_state.update(enterprise_navigation='Configurar escenario con IA'))
     from commercial.ui import sidebar_access, commercial_page
     sidebar_access()
     page=st.sidebar.radio('Navegación',MENU,key='enterprise_navigation')
@@ -60,8 +61,11 @@ def main():
             if path.exists():st.markdown(path.read_text(encoding='utf-8'))
             else:st.info('Documento en preparación; sin evidencia para afirmar cumplimiento.')
     elif page==MENU[8]:commercial_page()
+    elif page==MENU[9]:
+        from agent.scenario_ui import scenario_page
+        scenario_page()
     else:
         st.title('Acerca de AudRithm')
         st.write('UNEG · Maestría en Tecnologías de la Información · Análisis y Diseño de Algoritmos · Equipo 5')
         st.write('Integra la Bitácora 1 (secuencias), la Bitácora 2 (redes) y el agente de auditoría determinista. Las responsabilidades y autorías originales se preservan en los archivos e historial.')
-        st.info('Núcleo profundo: Prim y Kruskal con Union-Find. Generador programático en ejecución; IA asistió el desarrollo. El juicio académico y la aprobación final pertenecen a las personas.')
+        st.info('Núcleo profundo: Prim y Kruskal con Union-Find. Gemini opcional propone casos e hipótesis en el configurador. El banco usa generador programático y los validadores son deterministas. La aprobación final pertenece a las personas.')

@@ -7,3 +7,4 @@ networkx==3.4.2
 hypothesis==6.131.9
 Authlib==1.6.5
 psycopg[binary]==3.2.9
+jsonschema==4.26.0

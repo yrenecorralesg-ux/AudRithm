@@ -1,4 +1,4 @@
-"""AppTest de nueve módulos, flujos originales y auditoría real de demo."""
+"""AppTest de diez módulos, flujos originales y auditoría real de demo."""
 from pathlib import Path
 import json
 from datetime import datetime, timezone
@@ -11,7 +11,7 @@ next(t for t in app.text_input if t.label=='Correo de acceso').set_value('analis
 next(t for t in app.text_input if t.label=='Contraseña').set_value('AudRithm2026!')
 next(b for b in app.button if b.label=='Iniciar sesión').click().run()
 assert not app.exception,app.exception
-views=['Centro de decisiones','Inteligencia financiera','Optimización de redes','Auditoría algorítmica','Laboratorio de rendimiento','Reportes','Trazabilidad','Acerca de AudRithm','Empresa y planes']
+views=['Centro de decisiones','Inteligencia financiera','Optimización de redes','Auditoría algorítmica','Laboratorio de rendimiento','Reportes','Trazabilidad','Acerca de AudRithm','Empresa y planes','Configurar escenario con IA']
 checked=[]
 for view in views:
     app.sidebar.radio[0].set_value(view).run()

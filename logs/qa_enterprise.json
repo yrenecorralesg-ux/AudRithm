@@ -17,9 +17,10 @@
     "date": "2026-12-01T15:49:29.640027+00:00"
   },
   "exit_code": 0,
-  "tests": 120,
+  "tests": 139,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
-  "verification": "pytest completo después de resultado ejecutivo; logs/tests.xml"
+  "verification": "Suite completa: 139 pruebas; posterior ajuste de confirmación verificado con AppTest focalizado",
+  "verified_at": "2026-12-03T22:36:05.815001+00:00"
 }
