@@ -109,7 +109,7 @@ def scenario_page():
         st.warning(provider_label+' todavía no está habilitado. Configura los secretos del servidor; mientras tanto puedes recorrer el flujo con un ejemplo local identificado.')
     consent=st.checkbox('Autorizo enviar a '+provider_label+' el perfil y la descripción mostrados en el prompt. Usaré solo información pública o sintética.',key='scenario_consent')
     st.caption('La generación consume la cuota del proveedor configurado. Revisa sus condiciones de tratamiento de datos.')
-    if st.button('Generar hipótesis y datos con '+('GPT' if provider_label=='OpenAI GPT' else 'Gemini'),disabled=not(enabled and consent),type='primary'):
+    if st.button('Generar hipótesis y datos con IA',disabled=not(enabled and consent),type='primary'):
         if time.monotonic()-st.session_state.get('gemini_last_request',-1000)<30:
             st.warning('Espera 30 segundos entre solicitudes.')
         else:

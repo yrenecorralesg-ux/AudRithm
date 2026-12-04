@@ -16,7 +16,7 @@ def test_configuration_review_csv_and_application_flow():
         next(t for t in app.text_area if t.label==label).set_value(value)
     next(b for b in app.button if b.label=='Preparar prompt').click().run()
     assert not app.exception
-    assert next(b for b in app.button if b.label=='Generar hipótesis y datos con Gemini').disabled
+    assert next(b for b in app.button if b.label=='Generar hipótesis y datos con IA').disabled
     next(b for b in app.button if b.label=='Probar el flujo con ejemplo local (sin IA)').click().run()
     assert not app.exception
     assert next(b for b in app.button if b.label=='Confirmar y cargar escenario').disabled
