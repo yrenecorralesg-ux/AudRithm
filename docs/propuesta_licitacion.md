@@ -29,3 +29,6 @@ costos alterados, horas inválidas, texto especial y grafos desconectados.
 tests/test_scenario_ui.py recorre generación local, verificación, carga,
 comparación y preparación del PDF. El PDF de ejemplo de cuatro páginas se
 renderiza con Poppler y se revisa visualmente.
+
+Vista previa: después de preparar la propuesta se muestra el mismo PDF dentro
+del sistema con el visor oficial streamlit-pdf, sin Adobe ni servicios externos.

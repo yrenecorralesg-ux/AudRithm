@@ -191,3 +191,6 @@ def tender_download(report, graph, names, company):
         ready=st.session_state.get('tender_pdf')
         if ready and ready[0]==signature:
             st.download_button('Descargar propuesta de licitación PDF',ready[1],'AudRithm_Propuesta_Licitacion.pdf','application/pdf')
+            st.markdown('#### Vista previa de la propuesta')
+            st.pdf(ready[1], height=760, key='tender_preview_'+signature,
+                   alt='Propuesta técnica y económica para licitación')
