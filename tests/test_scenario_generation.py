@@ -129,3 +129,13 @@ def test_provider_leak_notice_and_malformed_response_are_safe():
     for body in [b'not JSON SECRET',b'{"error":null}',b'x'*10001]:
         result=client.provider_error(HTTPError('url',403,'SECRET',None,io.BytesIO(body)))
         assert 'Acceso denegado' in result and 'SECRET' not in result
+
+
+def test_unknown_provider_detail_redacts_key_links_and_metadata():
+    secret='short-test-key'
+    body={'error':{'message':f'Credential {secret}: user location is unavailable; https://example.test/?key={secret} owner@example.test',
+                   'details':[{'reason':'UNKNOWN','metadata':{'credential':secret}}]}}
+    result=client.provider_error(HTTPError('url',403,'secret',None,io.BytesIO(json.dumps(body).encode())),secret)
+    assert 'user location is unavailable' in result
+    assert secret not in result and 'https://' not in result and '@' not in result
+    assert 'metadata' not in result and 'UNKNOWN' not in result

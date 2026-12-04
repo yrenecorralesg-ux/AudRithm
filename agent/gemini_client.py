@@ -20,8 +20,8 @@ class GeminiError(ValueError):
     pass
 
 
-def provider_error(exc):
-    """Clasifica una respuesta acotada; nunca muestra texto o metadatos del proveedor."""
+def provider_error(exc, secret=''):
+    """Clasifica respuesta acotada; oculta claves, URLs, identificadores y metadatos."""
     messages={400:'Solicitud o contrato no admitido por el modelo.',401:'Clave no válida.',
               403:'Acceso denegado: revisa clave, proyecto y región.',404:'Modelo no disponible para este proyecto.',
               429:'Cuota de Gemini agotada. Espera y consulta los límites de AI Studio.'}
@@ -60,6 +60,15 @@ def provider_error(exc):
     ]
     for pattern,description in patterns:
         if pattern in message:return description+' HTTP '+str(exc.code)+'.'
+    if isinstance(text,str) and text.strip():
+        detail=text.replace(secret,'[clave omitida]') if secret else text
+        detail=re.sub(r'https?://\S+|www\.\S+','[enlace omitido]',detail,flags=re.I)
+        detail=re.sub(r'[\w.+-]+@[\w.-]+','[cuenta omitida]',detail)
+        detail=re.sub(r'[A-Za-z0-9_.-]{24,}','[identificador omitido]',detail)
+        detail=' '.join(detail.split())[:450]
+        # La interfaz muestra texto, nunca HTML, enlaces ni detalles de la respuesta.
+        detail=detail.translate(str.maketrans({'<':'(', '>':')', '[':'(', ']':')', '`':"'"}))
+        return default+' HTTP '+str(exc.code)+'. Detalle de Google: '+detail
     return default+' HTTP '+str(exc.code)+'.'
 
 
@@ -105,7 +114,7 @@ def generate(prompt,key,model=DEFAULT_MODEL,limit_per_hour=12):
                 usage=envelope.get('usageMetadata',{}),prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
                 response_sha256=hashlib.sha256(text.encode()).hexdigest())
         except HTTPError as exc:
-            raise GeminiError(provider_error(exc)) from None
+            raise GeminiError(provider_error(exc,key)) from None
         except (URLError,TimeoutError,OSError):
             raise GeminiError('No fue posible conectar con Gemini dentro del tiempo permitido.') from None
         except (json.JSONDecodeError,IndexError,KeyError,TypeError,AttributeError,UnicodeError):
