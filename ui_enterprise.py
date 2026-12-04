@@ -134,6 +134,10 @@ def network_page():
             st.pyplot(fig);plt.close(fig)
             st.json(dict(integrity=data['integrity'],optimality=data['optimality']))
         st.download_button('Descargar comparación',json.dumps(results,ensure_ascii=False,indent=2),'network_analysis.json','application/json')
+        if 'network_executive' in st.session_state:
+            from commercial.tender_pdf import tender_download
+            tender_download(st.session_state.network_executive, st.session_state.network_input, names,
+                            st.session_state.get('demo_company', 'Empresa oferente'))
     st.warning('Un bosque no conecta componentes sin aristas entre ellos. Minimizar costo no garantiza redundancia, capacidad eléctrica, permisos, continuidad ni tolerancia a fallos. Se requiere evaluación profesional.')
 
 

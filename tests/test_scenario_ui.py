@@ -32,5 +32,10 @@ def test_configuration_review_csv_and_application_flow():
     assert not app.exception
     assert app.session_state['network_executive']['cost_unit']=='VES estimados'
     assert app.session_state['network_executive']['budget']['optimized_cost']==3
+    next(t for t in app.text_input if t.label=='Cliente o entidad contratante').set_value('Cliente prueba')
+    next(t for t in app.text_input if t.label=='Referencia de la licitación').set_value('LIC-001')
+    next(b for b in app.button if b.label=='Preparar informe PDF de licitación').click().run()
+    assert not app.exception
+    assert app.session_state['tender_pdf'][1].startswith(b'%PDF-')
     app.sidebar.radio[0].set_value('Auditoría algorítmica').run()
     assert 'Casos del escenario configurado' in next(r for r in app.radio if r.label=='Alcance').options
