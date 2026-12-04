@@ -32,3 +32,10 @@ renderiza con Poppler y se revisa visualmente.
 
 Vista previa: después de preparar la propuesta se muestra el mismo PDF dentro
 del sistema con el visor oficial streamlit-pdf, sin Adobe ni servicios externos.
+
+Tarifa profesional de referencia: US$5/h. Tasa declarada por la usuaria para el
+escenario: Bs 935/USD; equivalente Bs 4.675/h. Editable en el formulario.
+Básico US$20 por empresa/mes (Bs 18.700), Avanzado US$50 por empresa/mes
+(Bs 46.750) con propuestas de licitación y visor PDF. Precios propuestos
+aprobados para exposición; cobros y control de suscripciones no activados.
+La suscripción es independiente del esfuerzo profesional.

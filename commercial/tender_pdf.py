@@ -8,7 +8,7 @@ import math
 
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.lib.utils import ImageReader
+from commercial.pricing import professional_rate, REFERENCE_VES_PER_USD
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, Image
 from matplotlib.figure import Figure
 import networkx as nx
@@ -135,6 +135,7 @@ def build_tender_pdf(report, graph, names, offer):
               table([['Concepto','Estimación'],['Tarifa por hora',money(offer['rate'])+' '+offer['currency']],
                      ['Honorarios estimados',money(fee)+' '+offer['currency']],
                      ['Base de cálculo',f'{total_hours:g} horas x {money(offer["rate"])}']], [240,245]), Spacer(1,12),
+              p(f'Referencia comercial: US$5 por hora. Tasa usada: Bs {offer.get("exchange_ves_per_usd", REFERENCE_VES_PER_USD):g}/USD, declarada por el oferente. La tarifa final es la indicada en la tabla. Suscripción del software no incluida en estos honorarios.'),
               p('Los honorarios se presentan separados del presupuesto de conexiones. No se suman importes con unidades distintas. '
                 'Impuestos, materiales, implementación física, permisos y servicios externos no incluidos; deben cotizarse según el pliego.'),
               Spacer(1,16), p('Entregables y revisión','Section'),
@@ -165,6 +166,7 @@ def build_tender_pdf(report, graph, names, offer):
 def tender_download(report, graph, names, company):
     import streamlit as st
     st.subheader('Preparar propuesta para licitación')
+    st.caption('Función del plan Avanzado disponible para explorar en esta demo.')
     st.write('Personaliza el destinatario, el alcance y el esfuerzo profesional para descargar un informe de la evaluación actual.')
     with st.expander('Datos de la propuesta y estimación de horas', expanded=True):
         bidder=st.text_input('Empresa oferente',value=company,max_chars=160)
@@ -177,10 +179,12 @@ def tender_download(report, graph, names, company):
         validation=b.number_input('Horas de validación estimadas',0.0,1000000.0,6.0)
         documentation=c.number_input('Horas de documentación estimadas',0.0,1000000.0,4.0)
         currency=st.selectbox('Moneda de honorarios',['VES','USD','COP'])
-        rate=st.number_input('Tarifa por hora estimada',0.0,1000000.0,0.0)
+        exchange=st.number_input('Tasa de referencia Bs por USD',1.0,1000000.0,REFERENCE_VES_PER_USD)
+        st.caption('Referencia comercial: US$5 por hora. La tasa es un supuesto editable, no una cotización en tiempo real.')
+        rate=st.number_input('Tarifa por hora estimada',0.0,1000000.0,professional_rate(currency,exchange),key='tender_rate_'+currency+'_'+str(exchange))
         st.caption(f'Esfuerzo estimado: {analysis+validation+documentation:g} horas. Honorarios: {(analysis+validation+documentation)*rate:,.2f} {currency}. Sin impuestos ni implementación física.')
         offer=dict(bidder=bidder,client=client,reference=reference,project=project,scope=scope,
-                   analysis_hours=analysis,validation_hours=validation,documentation_hours=documentation,currency=currency,rate=rate)
+                   analysis_hours=analysis,validation_hours=validation,documentation_hours=documentation,currency=currency,rate=rate,exchange_ves_per_usd=exchange)
         signature=hashlib.sha256(json.dumps([report,graph,names,offer],sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         if st.button('Preparar informe PDF de licitación',type='primary'):
             try:

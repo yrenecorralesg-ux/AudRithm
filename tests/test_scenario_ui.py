@@ -32,6 +32,7 @@ def test_configuration_review_csv_and_application_flow():
     assert not app.exception
     assert app.session_state['network_executive']['cost_unit']=='VES estimados'
     assert app.session_state['network_executive']['budget']['optimized_cost']==3
+    assert next(n for n in app.number_input if n.label=='Tarifa por hora estimada').value==4675
     next(t for t in app.text_input if t.label=='Cliente o entidad contratante').set_value('Cliente prueba')
     next(t for t in app.text_input if t.label=='Referencia de la licitación').set_value('LIC-001')
     next(b for b in app.button if b.label=='Preparar informe PDF de licitación').click().run()

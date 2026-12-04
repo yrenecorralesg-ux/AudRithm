@@ -62,7 +62,7 @@ def sidebar_access():
 def commercial_page():
     st.title('Un espacio para cada empresa')
     st.write('Compare soluciones, conserve evidencias y someta sus decisiones a una revisión independiente.')
-    account, plans, status = st.tabs(['Espacio de trabajo', 'Planes en VES', 'Estado comercial'])
+    account, plans, status = st.tabs(['Espacio de trabajo', 'Planes y tarifas', 'Estado comercial'])
     with account:
         if not ready():
             demo_workspace()
@@ -81,16 +81,16 @@ def commercial_page():
                     # Nunca mostrar DSN, contraseñas, SQL ni tokens en errores públicos.
                     st.error('El servicio privado no está disponible. Contacta al administrador; no se han mostrado credenciales.')
     with plans:
-        for col, title, text in zip(st.columns(3), ['Piloto', 'Equipo', 'Empresa'], [
-            'Un caso acordado, acompañamiento y entrega de evidencia. Precio por cotizar en VES.',
-            'Suscripción mensual propuesta por empresa, con usuarios y ejecuciones incluidos. Precio por validar en VES.',
-            'Contrato anual propuesto, integraciones y soporte acordado. Cotización en VES.',
-        ]):
+        from commercial.pricing import PLANS, HOURLY_USD, REFERENCE_VES_PER_USD
+        for col, plan in zip(st.columns(2), PLANS):
             with col, st.container(border=True):
-                st.subheader(title)
-                st.write(text)
-                st.caption('Oferta en preparación · sin contratación ni cobro en esta demo')
-        st.info('Mercado previsto: Venezuela · moneda VES. Pasarela, banco receptor, impuestos y condiciones comerciales pendientes de definición. No se solicitan tarjetas ni se activan planes por un clic.')
+                st.subheader(plan["name"])
+                st.metric("Suscripción propuesta por empresa / mes", f"US${plan['monthly_usd']}")
+                st.write(f"Equivalente de referencia: Bs {plan['monthly_usd']*REFERENCE_VES_PER_USD:,.0f}")
+                st.write(plan["description"])
+                st.write(plan["features"])
+        st.info(f"Servicios profesionales adicionales: US${HOURLY_USD:g}/hora = Bs {HOURLY_USD*REFERENCE_VES_PER_USD:,.0f}/hora a la tasa de referencia de Bs {REFERENCE_VES_PER_USD:g}/USD indicada para este escenario. La suscripción y el esfuerzo profesional se cotizan por separado.")
+        st.caption("Precios mensuales propuestos para la presentación, sujetos a validación comercial. La tasa no es una cotización oficial en tiempo real. IA externa, infraestructura dedicada, integraciones e impuestos se cotizan aparte. La demo permite explorar ambos planes sin cobros ni control de suscripciones activo.")
         company = st.text_input('Empresa para preparar solicitud de piloto', max_chars=100)
         need = st.text_area('Describe el caso de uso (sin información confidencial)', max_chars=1500)
         if company.strip() and need.strip():

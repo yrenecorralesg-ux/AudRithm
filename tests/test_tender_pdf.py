@@ -12,7 +12,7 @@ def example():
     report['cost_unit']='USD estimados'
     offer=dict(bidder='Ingeniería de prueba',client='Cliente de prueba',reference='LIC-2026-001',
         project='Conexión de tres sedes',scope='Evaluación de cobertura al menor costo.',currency='VES',
-        analysis_hours=8,validation_hours=6,documentation_hours=4,rate=1000)
+        analysis_hours=8,validation_hours=6,documentation_hours=4,rate=4675,exchange_ves_per_usd=935)
     return report,serialize_graph(g),['Sede A','Sede B','Sede C'],offer
 
 
