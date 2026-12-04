@@ -7,16 +7,27 @@ import time
 import uuid
 import pandas as pd
 import streamlit as st
-from .gemini_client import generate, GeminiError, DEFAULT_MODEL
+from . import gemini_client, openai_client
+from .gemini_client import GeminiError
+from .openai_client import OpenAIError
 from .scenario import profile_data, build_prompt, validate_bundle, digest, case_csv, export_zip, verify_hypotheses
 
 
 def config():
-    try:settings=dict(st.secrets.get('gemini',{}))
-    except (FileNotFoundError,st.errors.StreamlitSecretNotFoundError):settings={}
-    return dict(key=settings.get('api_key') or os.environ.get('GEMINI_API_KEY',''),
-                model=settings.get('model',DEFAULT_MODEL),enabled=settings.get('enabled',False),
-                limit=settings.get('max_calls_per_hour',12))
+    try:
+        root = st.secrets
+        provider = root.get("ai", {}).get("provider", "openai" if "openai" in root else "gemini")
+        if provider not in ("openai", "gemini"):
+            provider = "openai"
+        settings = dict(root.get(provider, {}))
+    except (FileNotFoundError, st.errors.StreamlitSecretNotFoundError):
+        provider = "openai" if os.environ.get("OPENAI_API_KEY") else "gemini"
+        settings = {}
+    client = openai_client if provider == "openai" else gemini_client
+    return dict(key=settings.get("api_key") or os.environ.get(provider.upper()+"_API_KEY", ""),
+                model=settings.get("model", client.DEFAULT_MODEL), enabled=settings.get("enabled", False),
+                limit=settings.get("max_calls_per_hour", 12), client=client,
+                label="OpenAI GPT" if provider == "openai" else "Google Gemini")
 
 
 def local_example():
@@ -63,7 +74,7 @@ def confirm_scenario(proposal,metadata,case_id):
 def scenario_page():
     st.title('Configurar empresa y escenario con IA')
     st.write('Describe la necesidad de tu empresa. Revisa la propuesta, confirma los datos de prueba y cárgalos en el laboratorio.')
-    st.info('Empresas de cualquier sector; soporte algorítmico actual: conexiones de costo mínimo con Prim y Kruskal. Gemini puede señalar que una problemática requiere otro módulo.')
+    st.info('Empresas de cualquier sector; soporte algorítmico actual: conexiones de costo mínimo con Prim y Kruskal. La IA puede señalar que una problemática requiere otro módulo.')
     st.caption('Los datos generados son sintéticos para pruebas. No sustituyen datos aportados por la empresa ni cotizaciones verificadas.')
     st.subheader('1. Contexto de la empresa')
     with st.form('scenario_profile_form'):
@@ -87,25 +98,27 @@ def scenario_page():
     if not profile:return
     prompt=build_prompt(profile)
     st.subheader('2. Prompt y generación')
-    with st.expander('Revisar el prompt que se enviará a Gemini'):
+    cfg=config()
+    provider_label=cfg['label']
+    with st.expander('Revisar el prompt que se enviará a '+provider_label):
         st.code(prompt,language='text')
         st.download_button('Descargar prompt',prompt,'audrithm_prompt.txt','text/plain')
-    cfg=config();enabled=bool(cfg['enabled'] and cfg['key'])
+    enabled=bool(cfg['enabled'] and cfg['key'])
     st.caption('Modelo configurado: '+cfg['model'])
     if not enabled:
-        st.warning('Gemini todavía no está habilitado. Configura los secretos del servidor; mientras tanto puedes recorrer el flujo con un ejemplo local identificado.')
-    consent=st.checkbox('Autorizo enviar a Google Gemini el perfil y la descripción mostrados en el prompt. Usaré solo información pública o sintética.',key='scenario_consent')
-    st.caption('El nivel gratuito de Google puede usar las entradas y salidas para mejorar sus productos. La cuota y gratuidad dependen del proyecto y del modelo.')
-    if st.button('Generar hipótesis y datos con Gemini',disabled=not(enabled and consent),type='primary'):
+        st.warning(provider_label+' todavía no está habilitado. Configura los secretos del servidor; mientras tanto puedes recorrer el flujo con un ejemplo local identificado.')
+    consent=st.checkbox('Autorizo enviar a '+provider_label+' el perfil y la descripción mostrados en el prompt. Usaré solo información pública o sintética.',key='scenario_consent')
+    st.caption('La generación consume la cuota del proveedor configurado. Revisa sus condiciones de tratamiento de datos.')
+    if st.button('Generar hipótesis y datos con '+('GPT' if provider_label=='OpenAI GPT' else 'Gemini'),disabled=not(enabled and consent),type='primary'):
         if time.monotonic()-st.session_state.get('gemini_last_request',-1000)<30:
             st.warning('Espera 30 segundos entre solicitudes.')
         else:
             st.session_state.gemini_last_request=time.monotonic()
             try:
-                with st.spinner('Gemini está proponiendo casos e hipótesis…'):
-                    data,meta=generate(prompt,cfg['key'],cfg['model'],cfg['limit'])
+                with st.spinner(provider_label+' está proponiendo casos e hipótesis…'):
+                    data,meta=cfg['client'].generate(prompt,cfg['key'],cfg['model'],cfg['limit'])
                 capture(data,meta,profile,prompt)
-            except GeminiError as exc:st.error(str(exc))
+            except (GeminiError,OpenAIError) as exc:st.error(str(exc))
     if st.button('Probar el flujo con ejemplo local (sin IA)'):
         capture(local_example(),dict(provider='Ejemplo programático local',requested_model=None,returned_model=None,
             prompt_sha256=digest(prompt),response_sha256=digest(local_example())),profile,prompt)
