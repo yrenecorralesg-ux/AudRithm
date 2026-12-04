@@ -107,3 +107,25 @@ def test_provider_failure_is_sanitized_without_retry(monkeypatch,reset_client):
 def test_truncated_model_output_is_not_accepted(monkeypatch,reset_client):
     monkeypatch.setattr(client,'urlopen',lambda *a,**k:Response({'candidates':[{'finishReason':'MAX_TOKENS','content':{'parts':[{'text':'{}'}]}}]}))
     with pytest.raises(client.GeminiError,match='no completó'):client.generate('prompt','fake-key-for-tests')
+
+
+@pytest.mark.parametrize('reason',[
+    'FREE_TIER_VERIFICATION_REQUIRED','SERVICE_DISABLED','API_KEY_SERVICE_BLOCKED',
+    'API_KEY_HTTP_REFERRER_BLOCKED','API_KEY_IP_ADDRESS_BLOCKED','API_KEY_INVALID',
+    'API_KEY_EXPIRED','CONSUMER_SUSPENDED',
+])
+def test_provider_diagnostic_never_exposes_secrets(reason):
+    body={'error':{'message':'private-credential-do-not-display','details':[{'reason':reason,'metadata':{'key':'private-credential-do-not-display'}}]}}
+    error=HTTPError('private-url',403,'private-message',None,io.BytesIO(json.dumps(body).encode()))
+    result=client.provider_error(error)
+    assert reason in result
+    assert 'private' not in result
+
+
+def test_provider_leak_notice_and_malformed_response_are_safe():
+    body={'error':{'message':'Your API key SECRET was reported as leaked.'}}
+    result=client.provider_error(HTTPError('url',403,'secret',None,io.BytesIO(json.dumps(body).encode())))
+    assert 'filtrada' in result and 'SECRET' not in result
+    for body in [b'not JSON SECRET',b'{"error":null}',b'x'*10001]:
+        result=client.provider_error(HTTPError('url',403,'SECRET',None,io.BytesIO(body)))
+        assert 'Acceso denegado' in result and 'SECRET' not in result

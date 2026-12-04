@@ -20,6 +20,49 @@ class GeminiError(ValueError):
     pass
 
 
+def provider_error(exc):
+    """Clasifica una respuesta acotada; nunca muestra texto o metadatos del proveedor."""
+    messages={400:'Solicitud o contrato no admitido por el modelo.',401:'Clave no válida.',
+              403:'Acceso denegado: revisa clave, proyecto y región.',404:'Modelo no disponible para este proyecto.',
+              429:'Cuota de Gemini agotada. Espera y consulta los límites de AI Studio.'}
+    default=messages.get(exc.code,'Gemini no está disponible temporalmente. Inténtalo después.')
+    try:
+        raw=exc.read(10001)
+        if len(raw)>10000:return default
+        error=json.loads(raw)['error']
+        if not isinstance(error,dict):return default
+        details=error.get('details',[])
+        reasons={d.get('reason') for d in details if isinstance(d,dict) and isinstance(d.get('reason'),str)} if isinstance(details,list) else set()
+        text=error.get('message','')
+        message=text.lower() if isinstance(text,str) else ''
+    except (ValueError,TypeError,KeyError,AttributeError,OSError):
+        return default
+    known={
+        'FREE_TIER_VERIFICATION_REQUIRED':'Google exige verificar el proyecto para usar el nivel gratuito. Abre Proyectos en AI Studio y revisa Verificar proyecto.',
+        'SERVICE_DISABLED':'La API de Gemini está deshabilitada en el proyecto de la clave que usa el servidor. Comprueba el proyecto y la clave guardada en Streamlit.',
+        'API_KEY_SERVICE_BLOCKED':'La clave del servidor no permite la API de Gemini. Revisa sus restricciones de API.',
+        'API_KEY_HTTP_REFERRER_BLOCKED':'La clave exige un sitio web de origen y no autoriza esta llamada desde el servidor.',
+        'API_KEY_IP_ADDRESS_BLOCKED':'La IP del servidor no está autorizada por las restricciones de la clave.',
+        'API_KEY_INVALID':'Google no reconoce la clave configurada en el servidor.',
+        'API_KEY_EXPIRED':'La clave configurada ha caducado.',
+        'CONSUMER_SUSPENDED':'Google ha suspendido el proyecto asociado a la clave. Revisa su estado en AI Studio.',
+    }
+    # Orden fijo y mensajes locales: ningún valor externo llega a la interfaz.
+    for reason,description in known.items():
+        if reason in reasons:return description+' Código: '+reason+'.'
+    patterns=[
+        ('reported as leaked','Google bloqueó la clave porque la considera filtrada. El propietario debe reemplazarla en AI Studio y en los secretos de Streamlit.'),
+        ('must be verified','Google exige verificar el proyecto. Revisa Proyectos en AI Studio.'),
+        ('unregistered callers','Google no identifica una credencial autorizada en la solicitud. Revisa la clave guardada en Streamlit.'),
+        ('not supported in your country','Google no permite esta solicitud desde la ubicación del servidor.'),
+        ('insufficient authentication scopes','Google rechazó el alcance de autorización de la credencial.'),
+        ('permission denied','Google rechazó los permisos de la credencial o del proyecto.'),
+    ]
+    for pattern,description in patterns:
+        if pattern in message:return description+' HTTP '+str(exc.code)+'.'
+    return default+' HTTP '+str(exc.code)+'.'
+
+
 def request_body(prompt):
     return {'systemInstruction':{'parts':[{'text':SYSTEM}]},
             'contents':[{'role':'user','parts':[{'text':prompt}]}],
@@ -62,10 +105,7 @@ def generate(prompt,key,model=DEFAULT_MODEL,limit_per_hour=12):
                 usage=envelope.get('usageMetadata',{}),prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
                 response_sha256=hashlib.sha256(text.encode()).hexdigest())
         except HTTPError as exc:
-            messages={400:'Solicitud o contrato no admitido por el modelo.',401:'Clave no válida.',
-                      403:'Acceso denegado: revisa clave, proyecto y región.',404:'Modelo no disponible para este proyecto.',
-                      429:'Cuota de Gemini agotada. Espera y consulta los límites de AI Studio.'}
-            raise GeminiError(messages.get(exc.code,'Gemini no está disponible temporalmente. Inténtalo después.')) from None
+            raise GeminiError(provider_error(exc)) from None
         except (URLError,TimeoutError,OSError):
             raise GeminiError('No fue posible conectar con Gemini dentro del tiempo permitido.') from None
         except (json.JSONDecodeError,IndexError,KeyError,TypeError,AttributeError,UnicodeError):
